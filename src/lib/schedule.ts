@@ -70,10 +70,17 @@ export const EVENTS: Notice[] = [];
 
 export const CLOSURES: Notice[] = [
   {
+    date: "Wednesday, November 11, 2026",
+    title: "No Class: Veterans Day",
+    details: "There will be no classes on Wednesday, November 11, 2026, in observance of Veterans Day. Regular classes resume the following day.",
+    icon: "🇺🇸",
+    end: "2026-11-11",
+  },
+  {
     date: "November 23–28, 2026",
     title: "Thanksgiving Holiday Break",
-    details: "TEMPO Community Academy will be closed November 23–28, 2026, for Thanksgiving break. Wishing all our students and families a wonderful Thanksgiving! 🧡",
-    icon: "🍂",
+    details: "TEMPO Community Academy will be closed November 23–28, 2026, for Thanksgiving break. Wishing our TEMPO families a wonderful holiday! 🧡",
+    icon: "🦃",
     end: "2026-11-28",
     banner: true,
   },
