@@ -66,7 +66,15 @@ export const WEEKLY: ClassDay[] = [
   },
 ];
 
-export const EVENTS: Notice[] = [];
+export const EVENTS: Notice[] = [
+  {
+    date: "Saturday, December 12, 2026",
+    title: "2026 Year-End Celebration",
+    details: "Check your email or text for your invitation, and please RSVP as soon as possible!",
+    icon: "🎉",
+    end: "2026-12-12",
+  },
+];
 
 export const CLOSURES: Notice[] = [
   {
@@ -83,5 +91,12 @@ export const CLOSURES: Notice[] = [
     icon: "🦃",
     end: "2026-11-28",
     banner: true,
+  },
+  {
+    date: "December 24, 2026 – January 3, 2027",
+    title: "Winter Break",
+    details: "No classes December 24, 2026 through January 3, 2027. Classes resume the week of January 4, 2027!",
+    icon: "❄️",
+    end: "2027-01-03",
   },
 ];
