@@ -20,6 +20,11 @@ function NoticeList({ items, empty }: { items: Notice[]; empty: ReactNode }) {
             {n.icon && <span aria-hidden="true"> {n.icon}</span>}
           </h3>
           {n.details && <p>{n.details}</p>}
+          {n.link && (
+            <p className="notice-link">
+              <a className="btn" href={n.link.href} target="_blank" rel="noopener noreferrer">{n.link.label}</a>
+            </p>
+          )}
         </li>
       ))}
     </ul>
@@ -34,9 +39,31 @@ export default function Schedule() {
       <div className="page-hero">
         <div className="wrap">
           <h1>Schedule</h1>
-          <p>Our regular weekly classes, upcoming events, and closures. Classes are by registration, so please <Link to="/contact">contact us</Link> to sign up or check availability.</p>
+          <p>Our upcoming events, closures, and regular weekly classes. Classes are by registration, so please <Link to="/contact">contact us</Link> to sign up or check availability.</p>
         </div>
       </div>
+
+      <section className="section section-alt">
+        <div className="wrap grid-2">
+          <div>
+            <div className="notice-head">
+              <MegaphoneArt />
+              <h2>Upcoming events</h2>
+            </div>
+            <NoticeList
+              items={EVENTS}
+              empty={<>No upcoming events posted right now. Check back soon, or follow us on <a href="https://www.instagram.com/tempocommunity_academy1/">Instagram</a> for updates.</>}
+            />
+          </div>
+          <div>
+            <div className="notice-head">
+              <ClosedSignArt />
+              <h2>Closures &amp; holidays</h2>
+            </div>
+            <NoticeList items={CLOSURES} empty="No closures coming up. We're open as usual." />
+          </div>
+        </div>
+      </section>
 
       <section className="section" aria-labelledby="weekly-h">
         <div className="wrap">
@@ -59,28 +86,6 @@ export default function Schedule() {
           <p className="price-note" style={{ marginTop: "1.6rem" }}>
             Questions or attendance updates? Korean: <a href="tel:+19175829560">917-582-9560</a> (Inae). English &amp; Spanish: <a href="tel:+19298108648">929-810-8648</a> (Cesia). Or email <a href="mailto:contacttempoacademy@gmail.com">contacttempoacademy@gmail.com</a>.
           </p>
-        </div>
-      </section>
-
-      <section className="section section-alt">
-        <div className="wrap grid-2">
-          <div>
-            <div className="notice-head">
-              <MegaphoneArt />
-              <h2>Upcoming events</h2>
-            </div>
-            <NoticeList
-              items={EVENTS}
-              empty={<>No upcoming events posted right now. Check back soon, or follow us on <a href="https://www.instagram.com/tempocommunity_academy1/">Instagram</a> for updates.</>}
-            />
-          </div>
-          <div>
-            <div className="notice-head">
-              <ClosedSignArt />
-              <h2>Closures &amp; holidays</h2>
-            </div>
-            <NoticeList items={CLOSURES} empty="No closures coming up. We're open as usual." />
-          </div>
         </div>
       </section>
 

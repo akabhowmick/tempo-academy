@@ -22,6 +22,7 @@ export interface Notice {
   icon?: string; // decorative emoji shown around the title
   end?: string; // YYYY-MM-DD, last day the notice is relevant
   banner?: boolean; // closures only: also announce in the site-wide bar
+  link?: { label: string; href: string }; // optional button, e.g. a sign-up form
 }
 
 /** Today's date in the visitor's time zone, as YYYY-MM-DD. */
@@ -69,10 +70,11 @@ export const WEEKLY: ClassDay[] = [
 export const EVENTS: Notice[] = [
   {
     date: "Saturday, December 12, 2026",
-    title: "2026 Year-End Celebration",
-    details: "Check your email or text for your invitation, and please RSVP as soon as possible!",
+    title: "Making Wonderful Memories Together",
+    details: "Join our TEMPO family for an afternoon of making wonderful memories together. Please register using the form below so we can plan for everyone!",
     icon: "🎉",
     end: "2026-12-12",
+    link: { label: "Register for the event", href: "https://forms.gle/bFQX9ReWHVe9ok4YA" },
   },
 ];
 
