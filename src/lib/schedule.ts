@@ -3,7 +3,8 @@
 // calendar. An empty events or closures list shows a "nothing posted" line.
 //
 // Give an event or closure an `end` date (YYYY-MM-DD) and it drops off the
-// page by itself the day after. A closure with `banner: true` also shows in a
+// page by itself the day after. For closures, set `end` to the day classes
+// resume (not the last closed day) so parents still see the notice then. A closure with `banner: true` also shows in a
 // bar at the top of every page until its `end` date.
 export interface ClassSlot {
   name: string;
@@ -91,7 +92,7 @@ export const CLOSURES: Notice[] = [
     title: "Thanksgiving Holiday Break",
     details: "TEMPO Community Academy will be closed November 23–28, 2026, for Thanksgiving break. Wishing our TEMPO families a wonderful holiday! 🧡",
     icon: "🦃",
-    end: "2026-11-28",
+    end: "2026-12-02", // classes resume Wed 12/2, so parents still see it through the first day back
     banner: true,
   },
   {
@@ -99,6 +100,6 @@ export const CLOSURES: Notice[] = [
     title: "Winter Break",
     details: "No classes December 24, 2026 through January 3, 2027. Classes resume the week of January 4, 2027!",
     icon: "❄️",
-    end: "2027-01-03",
+    end: "2027-01-04", // classes resume that week
   },
 ];
