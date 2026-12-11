@@ -1,0 +1,57 @@
+/* TEMPO Community Academy - brand tokens.
+   The ONLY place color values live. Everything else uses var(--color-*).
+   Contrast is checked by `npm run check:contrast` (scripts/check-contrast.mjs).
+   Two files cannot read CSS variables and repeat deep-sage / warm-ivory as hex:
+   index.html (<meta name="theme-color">) and public/site.webmanifest. Keep in sync.
+
+   Palette rules (agreed with the client, adjusted from their Korean brand guide to pass WCAG AA):
+   - sage        #568B82  decoration only: dividers, illustrations, non-text accents.
+                          NEVER text, link color, or a button fill behind text (white on it is ~3.9:1).
+   - deep-sage   #3F6B63  text, headings, links, primary buttons, meaningful icons, focus rings.
+   - soft-green  #DCE9DF  section backgrounds, cards, badges, hover tints.
+   - warm-ivory  #F5EDE0  page and section backgrounds.
+   - dark-gray   #444444  body text. */
+:root{
+  /* ---- Palette (source of truth) ---- */
+  --color-sage:#568B82;
+  --color-deep-sage:#3F6B63;
+  --color-soft-green:#DCE9DF;
+  --color-warm-ivory:#F5EDE0;
+  --color-dark-gray:#444444;
+
+  /* ---- Neutrals and status that sit outside the five brand tokens ---- */
+  --color-white:#FFFFFF;
+  --color-deep-sage-dark:#335750;   /* primary hover: darker than deep-sage, never lighter */
+  --color-gray-muted:#5A5A5A;       /* secondary text; lightest allowed on ivory or white */
+  --color-error:#B3261E;            /* 6.5:1 on white, 5.6:1 on ivory. Paired with an icon + message text. */
+
+  /* ---- Semantic aliases: components use these ---- */
+  --color-text:var(--color-dark-gray);
+  --color-text-muted:var(--color-gray-muted);
+  --color-heading:var(--color-deep-sage);
+  --color-link:var(--color-deep-sage);
+  --color-link-hover:var(--color-deep-sage-dark);
+  --color-primary:var(--color-deep-sage);
+  --color-primary-hover:var(--color-deep-sage-dark);
+  --color-on-primary:var(--color-white);
+  --color-surface:var(--color-warm-ivory);
+  --color-surface-alt:var(--color-soft-green);
+  --color-card:var(--color-white);
+  --color-focus:var(--color-deep-sage);
+  --color-focus-on-dark:var(--color-warm-ivory);   /* deep-sage ring would vanish on a deep-sage surface */
+  --color-input-border:var(--color-deep-sage);     /* 6.0:1 on white, 5.2:1 on ivory (needs 3:1) */
+
+  /* On deep-sage surfaces (footer, CTA band, call bar, closure banner) */
+  --color-on-dark:var(--color-white);
+  --color-on-dark-soft:var(--color-soft-green);    /* 4.8:1 on deep-sage */
+  --color-on-dark-heading:var(--color-warm-ivory); /* 5.2:1 on deep-sage */
+
+  /* Decorative only (never carries text): dividers, borders on cards, shadows */
+  --color-divider:color-mix(in srgb,var(--color-sage) 45%,transparent);
+  --color-divider-faint:color-mix(in srgb,var(--color-sage) 25%,transparent);
+  --color-divider-on-dark:color-mix(in srgb,var(--color-soft-green) 35%,transparent);
+  --color-header-bg:color-mix(in srgb,var(--color-warm-ivory) 92%,transparent);
+  --shadow:0 12px 32px color-mix(in srgb,var(--color-deep-sage) 13%,transparent);
+  --shadow-soft:0 10px 26px color-mix(in srgb,var(--color-deep-sage) 10%,transparent);
+  --shadow-lift:0 16px 36px color-mix(in srgb,var(--color-deep-sage) 20%,transparent);
+}
