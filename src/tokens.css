@@ -38,7 +38,7 @@
   --color-surface-alt:var(--color-soft-green);
   --color-card:var(--color-white);
   --color-focus:var(--color-deep-sage);
-  --color-focus-on-dark:var(--color-warm-ivory);   /* deep-sage ring would vanish on a deep-sage surface */
+  --color-success:var(--color-deep-sage);          /* status: success. Pair with an icon or text, not color alone. */  --color-focus-on-dark:var(--color-warm-ivory);   /* deep-sage ring would vanish on a deep-sage surface */
   --color-input-border:var(--color-deep-sage);     /* 6.0:1 on white, 5.2:1 on ivory (needs 3:1) */
 
   /* On deep-sage surfaces (footer, CTA band, call bar, closure banner) */
