@@ -208,7 +208,7 @@ export default function Courses() {
               <h2>Not sure which class fits?</h2>
               <p>Tell us about your learner and we will recommend a starting point.</p>
             </div>
-            <Link className="btn btn-light" to="/contact">
+            <Link className="btn" to="/contact">
               Ask us
             </Link>
           </div>

@@ -124,7 +124,7 @@ export default function Home() {
               <h2>Ready to find your rhythm?</h2>
               <p>By appointment only. We reply within one business day.</p>
             </div>
-            <Link className="btn btn-light" to="/contact">Get in touch</Link>
+            <Link className="btn" to="/contact">Get in touch</Link>
           </div>
         </div>
       </section>

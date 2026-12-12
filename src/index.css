@@ -1,5 +1,8 @@
-/* TEMPO Community Academy - sage / soft green / warm ivory brand.
-   All colors live in tokens.css; this file only uses var(--color-*). */
+/* TEMPO Community Academy - palette D ("lighter sage"). See BRAND.md.
+   All colors live in tokens.css; this file only uses var(--color-*).
+   Large surfaces are soft-green (page, sections) and warm-ivory (cards, header, footer).
+   Deep-sage is for text, links, icons and button fills only: no deep-sage surfaces, so there
+   are no inverted button styles and the focus ring is the same 2px deep-sage everywhere. */
 @import "./tokens.css";
 :root{
   --r-lg:24px;
@@ -21,8 +24,7 @@ a:hover{color:var(--color-link-hover)}
 .skip{position:absolute;left:-999px;top:8px;background:var(--color-primary);color:var(--color-on-primary);padding:.7rem 1.2rem;border-radius:8px;z-index:100}
 .skip:focus{left:8px}
 :focus-visible{outline:2px solid var(--color-focus);outline-offset:2px;border-radius:4px}
-.site-footer :focus-visible,.call-bar :focus-visible,.cta-band :focus-visible,.closure-banner :focus-visible{outline-color:var(--color-focus-on-dark)}
-.site-header{position:sticky;top:0;background:var(--color-surface);background:var(--color-header-bg);backdrop-filter:blur(8px);border-bottom:1px solid var(--color-divider);z-index:50}
+.site-header{position:sticky;top:0;background:var(--color-card);background:var(--color-header-bg);backdrop-filter:blur(8px);border-bottom:1px solid var(--color-divider);z-index:50}
 .header-row{display:flex;align-items:center;gap:1rem;min-height:72px}
 .brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.12rem;color:var(--color-heading)}
 .brand img{flex:none;width:48px;height:48px}
@@ -35,18 +37,16 @@ a:hover{color:var(--color-link-hover)}
 .nav-toggle{display:none;margin-left:auto;background:var(--color-primary);color:var(--color-on-primary);border:0;border-radius:999px;padding:.6rem 1.1rem;font:600 1rem Figtree,sans-serif;min-height:44px;cursor:pointer}
 @media(max-width:1060px){
   .nav-toggle{display:inline-flex;align-items:center}
-  .site-nav{position:absolute;top:72px;left:0;right:0;background:var(--color-surface);border-bottom:1px solid var(--color-divider);flex-direction:column;align-items:stretch;padding:1rem 24px 1.4rem;gap:.2rem;display:none}
+  .site-nav{position:absolute;top:72px;left:0;right:0;background:var(--color-card);border-bottom:1px solid var(--color-divider);flex-direction:column;align-items:stretch;padding:1rem 24px 1.4rem;gap:.2rem;display:none}
   .site-nav.open{display:flex}
   .site-nav a{min-height:48px}
   .nav-cta{justify-content:center;margin-top:.6rem}
 }
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;background:var(--color-primary);color:var(--color-on-primary);text-decoration:none;font-weight:700;border-radius:999px;padding:.85rem 1.7rem;min-height:48px;border:2px solid var(--color-primary);cursor:pointer;font-family:inherit;font-size:1rem;line-height:1.2;text-align:center}
 .btn:hover{background:var(--color-primary-hover);border-color:var(--color-primary-hover);color:var(--color-on-primary)}
-.btn-ghost{background:var(--color-surface-alt);border-color:var(--color-primary);color:var(--color-primary)}
+.btn-ghost{background:var(--color-card);border-color:var(--color-primary);color:var(--color-primary)}
 .btn-ghost:hover{background:var(--color-primary);border-color:var(--color-primary);color:var(--color-on-primary)}
-.btn-light{background:var(--color-surface);border-color:var(--color-surface);color:var(--color-primary)}
-.btn-light:hover{background:var(--color-surface-alt);border-color:var(--color-surface-alt);color:var(--color-primary)}
-.hero{background:linear-gradient(160deg,var(--color-surface-alt),var(--color-surface));border-bottom:1px solid var(--color-divider-faint)}
+.hero{background:var(--color-surface);border-bottom:1px solid var(--color-divider-faint)}
 .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:3rem;align-items:center;min-height:70vh;min-height:min(72dvh,760px);padding-block:4rem}
 .hero-kicker{font-weight:700;color:var(--color-heading);margin-bottom:.8rem}
 .lede{font-size:1.15rem;max-width:34rem}
@@ -55,12 +55,12 @@ a:hover{color:var(--color-link-hover)}
 .hero-art img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r-lg);box-shadow:var(--shadow)}
 @media(max-width:860px){.hero-grid{grid-template-columns:1fr;min-height:0;padding-block:3rem}.hero-art{max-width:420px}}
 .section{padding-block:4.5rem}
-.section-alt{background:var(--color-surface-alt)}
+.section-alt{background:var(--color-surface-alt);border-top:1px solid var(--color-divider-faint)}
 .section-head{max-width:44rem;margin-bottom:2.2rem}
 .mission-row{display:grid;grid-template-columns:minmax(0,44rem) minmax(0,21rem);justify-content:space-between;align-items:center;gap:2rem;margin-bottom:2.2rem}
 .mission-row .section-head{margin-bottom:0}
-.tempo-card{background:var(--color-primary);color:var(--color-on-dark-soft);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:1.8rem 2rem}
-.tempo-card h3{color:var(--color-on-dark-heading);font-size:1.3rem;margin:0 0 .8rem}
+.tempo-card{background:var(--color-card);color:var(--color-text);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:1.8rem 2rem}
+.tempo-card h3{font-size:1.3rem;margin:0 0 .8rem}
 .tempo-values{list-style:none;padding:0;margin:0;font-size:1.15rem}
 @media(max-width:860px){.mission-row{grid-template-columns:1fr}}
 /* Tablet portrait: the card spans the full width, so run the words in a row. */
@@ -95,9 +95,9 @@ a:hover{color:var(--color-link-hover)}
 .faq details p,.faq details ul{margin:0 0 .8rem;color:var(--color-text-muted)}
 .faq details>:last-child{margin-bottom:1.9rem}
 .faq-more{margin-top:1.4rem}
-.cta-band{background:var(--color-primary);color:var(--color-on-dark);border-radius:var(--r-lg);padding:2.6rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.4rem}
-.cta-band h2{color:var(--color-on-dark);margin:0}
-.cta-band p{color:var(--color-on-dark-soft);margin:.3rem 0 0}
+.cta-band{background:var(--color-card);color:var(--color-text);border:1px solid var(--color-divider-faint);box-shadow:var(--shadow-soft);border-radius:var(--r-lg);padding:2.6rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.4rem}
+.cta-band h2{margin:0}
+.cta-band p{color:var(--color-text-muted);margin:.3rem 0 0}
 .price-card{background:var(--color-card);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:1.7rem}
 .price-card h2,.price-card h3{font-size:1.3rem}
 .price-row{display:flex;justify-content:space-between;gap:1rem;padding:.65rem 0;border-bottom:1px dashed var(--color-divider)}
@@ -111,15 +111,17 @@ a:hover{color:var(--color-link-hover)}
 .stroke-sage{stroke:var(--color-sage)}.stroke-deep{stroke:var(--color-deep-sage)}.stroke-ivory{stroke:var(--color-warm-ivory)}
 @media(max-width:640px){.notice-art{width:96px}}
 .notice-list{list-style:none;padding:0;margin:0;display:grid;gap:1rem}
-.notice-list li,.notice-empty{background:var(--color-surface);border-radius:var(--r-md);padding:1.2rem 1.4rem}
+.notice-list li,.notice-empty{background:var(--color-card);border-radius:var(--r-md);padding:1.2rem 1.4rem}
 .notice-empty{margin:0;color:var(--color-text-muted)}
 .notice-list h3{font-size:1.1rem;margin:.2rem 0 .3rem}
 .notice-list p{margin:0;color:var(--color-text-muted)}
 .notice-list .notice-link{margin-top:.9rem}
 .notice-list .notice-date{font-weight:700;color:var(--color-heading);font-size:.92rem}
-.closure-banner{background:var(--color-primary);color:var(--color-on-dark);font-size:.95rem;padding:.6rem 0;text-align:center}
-.closure-banner a{color:var(--color-on-dark);font-weight:700}
-.closure-banner a:hover{color:var(--color-on-dark-soft)}
+/* Announcement bar: first region of <main>, full width, never dismissible. Ivory with deep-sage text. */
+.announcement{background:var(--color-card);color:var(--color-heading);border-bottom:1px solid var(--color-divider);font-size:1rem;line-height:1.5;padding:.8rem 0}
+.announcement .wrap{text-align:center}
+.announcement a{font-weight:700;text-underline-offset:.18em;white-space:nowrap}
+@media(max-width:560px){.announcement .wrap{text-align:left}}
 .person{background:var(--color-card);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:1.5rem;display:flex;flex-direction:column}
 .person img,.person .initials{width:96px;height:96px;border-radius:50%;object-fit:cover;margin-bottom:1rem}
 .person .initials{display:grid;place-items:center;background:var(--color-surface-alt);color:var(--color-heading);font:800 1.6rem/1 "Bricolage Grotesque",sans-serif}
@@ -157,36 +159,30 @@ input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:var(--colo
 .btn:disabled{opacity:.55;cursor:not-allowed}
 .btn:disabled:hover{background:var(--color-primary);border-color:var(--color-primary)}
 .hp{position:absolute;left:-5000px;width:1px;height:1px;overflow:hidden}
-.site-footer{background:var(--color-primary);color:var(--color-on-dark-soft);margin-top:4rem;padding:3.2rem 0 1.6rem;font-size:.95rem;line-height:1.5}
+.site-footer{background:var(--color-card);color:var(--color-text);border-top:1px solid var(--color-sage);margin-top:4rem;padding:3.2rem 0 1.6rem;font-size:.95rem;line-height:1.5}
 .footer-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:2rem}
-.site-footer h3{color:var(--color-on-dark-heading);font-size:1.05rem}
+.site-footer h3{font-size:1.05rem}
 /* Underlined at rest: several footer links sit inside lines of text, and color alone must not be the only cue. */
-.site-footer a{color:var(--color-on-dark);text-decoration:underline;text-underline-offset:.18em}
+.site-footer a{text-decoration:underline;text-underline-offset:.18em}
 .site-footer a:hover{text-decoration-thickness:2px}
 .site-footer p{margin:0 0 .9em}
 .site-footer ul{list-style:none;margin:0;padding:0}
 .site-footer li{padding:.3rem 0}
-.footer-note{display:block;color:var(--color-on-dark-soft);font-size:.88rem}
-.values{color:var(--color-on-dark-heading);font-weight:700;line-height:1.7}
-.fineprint{margin-top:2.4rem;border-top:1px solid var(--color-divider-on-dark);padding-top:1.2rem;font-size:.88rem;color:var(--color-on-dark-soft);display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4rem 1.5rem}
+.footer-note{display:block;color:var(--color-text-muted);font-size:.88rem}
+.values{color:var(--color-heading);font-weight:700;line-height:1.7}
+.fineprint{margin-top:2.4rem;border-top:1px solid var(--color-divider);padding-top:1.2rem;font-size:.88rem;color:var(--color-text-muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4rem 1.5rem}
 .fineprint p{margin:0}
-.fineprint a{color:var(--color-on-dark-soft)}
 @media(max-width:860px){.footer-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.footer-grid{grid-template-columns:1fr}}
 .call-bar{display:none}
 @media(max-width:720px){
-  .call-bar{display:flex;position:fixed;left:0;right:0;bottom:0;background:var(--color-primary);padding:.7rem 1rem calc(.7rem + env(safe-area-inset-bottom));gap:.7rem;z-index:60}
+  .call-bar{display:flex;position:fixed;left:0;right:0;bottom:0;background:var(--color-card);border-top:1px solid var(--color-sage);padding:.7rem 1rem calc(.7rem + env(safe-area-inset-bottom));gap:.7rem;z-index:60}
   .call-bar .btn{flex:1;min-height:48px;padding:.6rem 1rem}
-  /* The bar is deep-sage, so the buttons invert: a deep-sage button would vanish into it. */
-  .call-bar .btn{background:var(--color-surface);border-color:var(--color-surface);color:var(--color-primary)}
-  .call-bar .btn:hover{background:var(--color-surface-alt);border-color:var(--color-surface-alt);color:var(--color-primary)}
-  .call-bar .btn-light{background:transparent;border-color:var(--color-on-dark);color:var(--color-on-dark)}
-  .call-bar .btn-light:hover{background:var(--color-on-dark);border-color:var(--color-on-dark);color:var(--color-primary)}
   body{padding-bottom:84px}
 }
-.page-hero{background:linear-gradient(150deg,var(--color-surface-alt),var(--color-surface));padding:3.4rem 0 2.6rem;border-bottom:1px solid var(--color-divider-faint)}
+.page-hero{background:var(--color-surface);padding:3.4rem 0 2.6rem;border-bottom:1px solid var(--color-divider-faint)}
 .page-hero p{max-width:40rem;color:var(--color-text-muted);font-size:1.1rem;margin:0}
-.notice{background:var(--color-surface-alt);border-left:5px solid var(--color-sage);border-radius:10px;padding:1rem 1.2rem;margin:1.4rem 0}
+.notice{background:var(--color-card);border-left:5px solid var(--color-sage);border-radius:10px;padding:1rem 1.2rem;margin:1.4rem 0}
 .prose{max-width:46rem}
 .prose h2{margin-top:2.2rem}
 .map-embed{border:0;width:100%;height:340px;border-radius:var(--r-md);box-shadow:var(--shadow)}

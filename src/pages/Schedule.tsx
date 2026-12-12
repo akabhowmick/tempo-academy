@@ -96,7 +96,7 @@ export default function Schedule() {
               <h2>Want to join a class?</h2>
               <p>Get in touch and we&apos;ll find the right class and time.</p>
             </div>
-            <Link className="btn btn-light" to="/contact">Contact us</Link>
+            <Link className="btn" to="/contact">Contact us</Link>
           </div>
         </div>
       </section>

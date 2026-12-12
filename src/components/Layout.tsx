@@ -8,8 +8,10 @@ export default function Layout({ children }: { children: ReactNode }) {
   return (
     <>
       <Header />
-      <ClosureBanner />
-      <main id="main">{children}</main>
+      <main id="main">
+        <ClosureBanner />
+        {children}
+      </main>
       <Footer />
       <CallBar />
     </>

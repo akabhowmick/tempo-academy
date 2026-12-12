@@ -46,7 +46,7 @@ export default function TeamMember() {
               <h2>Come meet us</h2>
               <p>Visits are by appointment. We would love to show you around.</p>
             </div>
-            <Link className="btn btn-light" to="/contact">Book a visit</Link>
+            <Link className="btn" to="/contact">Book a visit</Link>
           </div>
         </div>
       </section>

@@ -52,7 +52,7 @@ export default function Pricing() {
               <h2>Questions about pricing?</h2>
               <p>We are happy to walk you through options by phone or email.</p>
             </div>
-            <Link className="btn btn-light" to="/contact">Contact us</Link>
+            <Link className="btn" to="/contact">Contact us</Link>
           </div>
         </div>
       </section>

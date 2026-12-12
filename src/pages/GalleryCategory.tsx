@@ -48,7 +48,7 @@ export default function GalleryCategory() {
               <h2>Want to see it in person?</h2>
               <p>Book an appointment and visit the studio.</p>
             </div>
-            <Link className="btn btn-light" to="/contact">Get in touch</Link>
+            <Link className="btn" to="/contact">Get in touch</Link>
           </div>
         </div>
       </section>

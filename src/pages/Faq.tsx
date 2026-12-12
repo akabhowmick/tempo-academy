@@ -309,7 +309,7 @@ export default function Faq() {
               <h2>Still have questions?</h2>
               <p>Contact us to learn more about current programs, availability, and registration.</p>
             </div>
-            <Link className="btn btn-light" to="/contact">Get in touch</Link>
+            <Link className="btn" to="/contact">Get in touch</Link>
           </div>
         </div>
       </section>
