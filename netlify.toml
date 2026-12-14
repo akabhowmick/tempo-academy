@@ -21,7 +21,7 @@
     X-Content-Type-Options = "nosniff"
     X-Frame-Options = "DENY"
     Referrer-Policy = "strict-origin-when-cross-origin"
-    Permissions-Policy = "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
     # Content-Security-Policy, one directive per source so this stays legible:
     # - script-src: 'self' plus the one static inline script (the homepage's
     #   JSON-LD, see index.html) pinned by hash instead of 'unsafe-inline'.

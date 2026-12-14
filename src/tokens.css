@@ -84,5 +84,23 @@
 
 /* ==== SITE-SPECIFIC: tempo-academy ================================================
    Everything above this line is shared and identical across sites. Add tokens that
-   only this site needs below, and nowhere else. None today. */
+   only this site needs below, and nowhere else. */
+:root{
+  /* Layout tokens. All in rem so they scale with the reader's text size.
+     --header-min-height is the static design value; --header-height is what the rest of the CSS reads.
+     It starts equal to the minimum and Header.tsx overwrites it with the header's measured height
+     (ResizeObserver), so a wrapped wordmark or a large font never lets the header overlap the page.
+     --callbar-height works the same way for the fixed mobile call bar (0 when it is hidden). */
+  --header-min-height:4.25rem;
+  --header-height:var(--header-min-height);
+  --callbar-height:5.25rem;
+  --space-1:.5rem;
+  --space-2:1rem;
+  --space-3:1.5rem;
+  --space-4:3rem;
+  --space-5:5rem;
+  --hero-gap:var(--space-4);          /* space between the header (or announcement) and the first hero text */
+  --tap-min:2.75rem;                  /* 44px touch target */
+}
+@media (min-width:48em){:root{--header-min-height:5.25rem;--hero-gap:var(--space-5)}}
 /* ==== END SITE-SPECIFIC ======================================================== */

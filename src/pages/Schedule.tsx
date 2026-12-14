@@ -24,7 +24,7 @@ function NoticeList({ items, empty }: { items: Notice[]; empty: ReactNode }) {
           {n.details && <p>{n.details}</p>}
           {n.link && (
             <p className="notice-link">
-              <a className="btn" href={n.link.href} target="_blank" rel="noopener noreferrer">{n.link.label}</a>
+              <a className="btn" href={n.link.href}>{n.link.label}</a>
             </p>
           )}
         </li>
