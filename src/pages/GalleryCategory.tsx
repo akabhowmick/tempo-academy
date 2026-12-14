@@ -28,9 +28,9 @@ export default function GalleryCategory() {
       <section className="section">
         <div className="wrap">
           <div className="gallery-grid">
-            {category.photos.map((p) => (
+            {category.photos.map((p, i) => (
               <figure key={p.img}>
-                <img {...photo(p.img, 800, [400], SIZES.tiles)} width={800} height={800} loading="lazy" alt={p.alt} />
+                <img {...photo(p.img, 800, [400], SIZES.tiles)} width={800} height={800} loading={i < 3 ? "eager" : "lazy"} {...(i === 0 ? { fetchpriority: "high" } : {})} alt={p.alt} />
               </figure>
             ))}
           </div>

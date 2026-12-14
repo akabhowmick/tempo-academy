@@ -1,6 +1,6 @@
 // `npm run qa:lighthouse`: Lighthouse (mobile settings, simulated slow 4G) on every route of the built site, served by
 // qa/serve.mjs (real headers, brotli, immutable asset caching). Fails under: Performance 90, Accessibility 100,
-// Best Practices 100, SEO 100. Writes qa-report/lighthouse.json. Usage: node qa/lighthouse.mjs [--base http://...]
+// Best Practices 100, SEO 100. Writes qa-report/lighthouse.json. Usage: node qa/lighthouse.mjs [--base http://...] [--only /a,/b]
 import { spawn } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { chromium } from "@playwright/test";
@@ -10,6 +10,8 @@ import { ROUTES } from "./lib/routes.mjs";
 
 const baseArg = process.argv.indexOf("--base");
 const PORT = 4397;
+const onlyArg = process.argv.indexOf("--only");
+const ONLY = onlyArg > -1 ? process.argv[onlyArg + 1].split(",") : null;
 const BASE = baseArg > -1 ? process.argv[baseArg + 1] : `http://localhost:${PORT}`;
 const THRESHOLDS = { performance: 90, accessibility: 100, "best-practices": 100, seo: 100 };
 
@@ -40,7 +42,7 @@ for (let i = 0; i < 50; i++) { try { if ((await fetch(BASE + "/")).ok) break; } 
 
 const chrome = await chromeLauncher.launch({ chromePath: chromium.executablePath(), chromeFlags: ["--headless=new", "--no-sandbox"] });
 const rows = [];
-for (const route of ROUTES) {
+for (const route of ONLY ?? ROUTES) {
   const { lhr } = await lighthouse(BASE + route, { port: chrome.port, output: "json", logLevel: "error", onlyCategories: Object.keys(THRESHOLDS) });
   const scores = Object.fromEntries(Object.entries(lhr.categories).map(([k, v]) => [k, Math.round(v.score * 100)]));
   // sanity: the recomputation must reproduce Lighthouse's own SEO score before it is trusted for the exception

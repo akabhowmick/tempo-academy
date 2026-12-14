@@ -19,11 +19,12 @@ export default function Gallery() {
       <section className="section">
         <div className="wrap">
           <div className="gallery-grid">
-            {GALLERY.map((c) => (
+            {GALLERY.map((c, i) => (
               <Link className="gallery-link" to={`/gallery/${c.slug}`} key={c.slug}>
                 <figure>
                   {/* The caption names the link, so the cover photo is decorative here. */}
-                  <img {...photo(c.photos[0].img, 800, [400], SIZES.tiles)} width={800} height={800} loading="lazy" alt="" />
+                  {/* The first row is above the fold at every width, so it loads eagerly (it holds the page's LCP image); the rest are lazy. */}
+                  <img {...photo(c.photos[0].img, 800, [400], SIZES.tiles)} width={800} height={800} loading={i < 3 ? "eager" : "lazy"} {...(i === 0 ? { fetchpriority: "high" } : {})} alt="" />
                   <figcaption>
                     <strong>{c.title}</strong> · {c.photos.length} photos
                   </figcaption>

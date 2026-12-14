@@ -60,6 +60,26 @@ function aboveTheFoldFonts() {
   return urls.map((u) => `<link rel="preload" href="${u}" as="font" type="font/woff2" crossorigin>`).join("\n");
 }
 
+/** The gallery pages are client-rendered, so their first (above-the-fold, LCP) photo is only discovered after the JS bundle runs.
+ *  Preload it from the HTML, the same way the homepage preloads its hero. The file list and `sizes` string are read from the
+ *  same sources the components use (src/lib/gallery.ts, src/lib/img.ts) so the preload always matches the <img> that renders. */
+function galleryLcpPreloads() {
+  const gallery = readFileSync(join(ROOT, "src/lib/gallery.ts"), "utf8");
+  const sizes = readFileSync(join(ROOT, "src/lib/img.ts"), "utf8").match(/tiles:\s*"([^"]+)"/)?.[1];
+  if (!sizes) throw new Error("prerender: could not read SIZES.tiles from src/lib/img.ts");
+  const out = {};
+  for (const m of gallery.matchAll(/slug:\s*"([^"]+)"[\s\S]*?photos:\s*\[\s*\{\s*img:\s*"([^"]+)"/g)) out[m[1]] = m[2];
+  const tag = (file) => {
+    const base = file.replace(/\.webp$/, "");
+    const small = existsSync(join(ROOT, "public/assets", `${base}-400.webp`));
+    const srcset = (small ? `/assets/${base}-400.webp 400w, ` : "") + `/assets/${file} 800w`;
+    return `<link rel="preload" as="image" href="/assets/${file}" imagesrcset="${srcset}" imagesizes="${sizes}" fetchpriority="high">`;
+  };
+  const slugs = Object.keys(out);
+  if (!slugs.length) throw new Error("prerender: found no gallery categories in src/lib/gallery.ts");
+  return { "/gallery": tag(out[slugs[0]]), ...Object.fromEntries(slugs.map((sl) => [`/gallery/${sl}`, tag(out[sl])])) };
+}
+
 function main() {
   const indexPath = join(DIST, "index.html");
   if (!existsSync(indexPath)) {
@@ -67,6 +87,7 @@ function main() {
     process.exit(1);
   }
   const fontPreloads = aboveTheFoldFonts();
+  const lcpPreloads = galleryLcpPreloads();
   const template = readFileSync(indexPath, "utf8").replace("</head>", `${fontPreloads}\n</head>`);
 
   const routeMeta = JSON.parse(readFileSync(join(ROOT, "src/lib/route-meta.json"), "utf8"));
@@ -92,6 +113,8 @@ function main() {
     if (meta.noindex) html = upsertMeta(html, "name", "robots", "noindex");
     // The hero image preload in index.html is only useful on the homepage.
     if (path !== "/") html = html.replace(/<link rel="preload" as="image"[^>]*>\n?/, "");
+    // Gallery pages: preload their first photo (the LCP element).
+    if (lcpPreloads[path]) html = html.replace("</head>", `${lcpPreloads[path]}\n</head>`);
 
     const outPath = path === "/" ? indexPath : join(DIST, path.replace(/^\//, ""), "index.html");
     mkdirSync(dirname(outPath), { recursive: true });
