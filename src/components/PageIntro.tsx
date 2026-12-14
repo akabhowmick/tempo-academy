@@ -14,11 +14,13 @@ export default function PageIntro({
   eyebrow,
   title,
   crumbs = [],
+  back,
   children,
 }: {
   eyebrow?: string;
   title: string;
   crumbs?: Crumb[];
+  back?: Crumb & { to: string }; // production's single link above the H1 (photo album pages: "Gallery")
   children?: ReactNode;
 }) {
   return (
@@ -36,6 +38,7 @@ export default function PageIntro({
             </ol>
           </nav>
         )}
+        {back && <p className="crumb"><Link className="tap" to={back.to}>{back.label}</Link></p>}
         {eyebrow && <p className="eyebrow">{eyebrow}</p>}
         <h1>{title}</h1>
         {children && <p className="intro-lede">{children}</p>}

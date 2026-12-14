@@ -21,7 +21,7 @@ export default function GalleryCategory() {
 
   return (
     <Layout>
-      <PageIntro title={category.title}>
+      <PageIntro title={category.title} back={{ label: "Gallery", to: "/gallery" }}>
         {category.photos.length} photos from our classes and community.
       </PageIntro>
 

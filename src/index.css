@@ -266,6 +266,7 @@ input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:var(--colo
 .crumbs a{display:inline-flex;align-items:center;min-height:var(--tap-min);min-width:var(--tap-min)}
 .crumbs li{color:var(--color-text-muted)}
 .crumbs li+li::before{content:"/";margin-right:.6rem}
+.crumb{margin:0 0 .3rem;font-weight:700}
 .eyebrow{font:italic 400 1.375rem/1.2 var(--font-display);color:var(--color-accent);margin:0 0 .6rem}
 .page-intro h1{margin:0 0 1.2rem}
 .intro-lede{max-width:40rem;color:var(--color-text-muted);font-size:1.125rem;margin:0}
