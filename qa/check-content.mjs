@@ -24,6 +24,8 @@ async function extract(base, route) {
     const resp = await page.goto(base + route, { waitUntil: "networkidle", timeout: 45_000 });
     status = resp?.status() ?? 0;
     await page.evaluate(async () => { for (const i of document.images) i.loading = "eager"; await Promise.all([...document.images].map((i) => (i.complete ? 0 : new Promise((r) => { i.onload = i.onerror = r; })))); });
+    // Visually hidden text (screen-reader-only, e.g. "(opens in a new tab)") is not visible copy: take it out before reading.
+    await page.addStyleTag({ content: ".visually-hidden,.sr-only{display:none !important}" });
     const d = await page.evaluate(() => ({
       lines: document.body.innerText.split("\n").map((l) => l.replace(/\s+/g, " ").trim()).filter(Boolean),
       alts: [...document.images].map((i) => (i.getAttribute("alt") ?? "").trim()).filter(Boolean),
@@ -34,13 +36,16 @@ async function extract(base, route) {
 }
 
 /** Longest-common-subsequence line diff: returns {removed: [...only in prod], added: [...only in build]}. */
+// Comparison is case-insensitive: the redesign sets some labels in capitals with CSS text-transform, which changes how the
+// text renders but not the copy. Reported strings keep their original case.
+const same = (x, y) => x.toLowerCase() === y.toLowerCase();
 function diff(a, b) {
   const n = a.length, m = b.length;
   const dp = Array.from({ length: n + 1 }, () => new Uint16Array(m + 1));
-  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) dp[i][j] = a[i] === b[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) dp[i][j] = same(a[i], b[j]) ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
   const removed = [], added = [];
   let i = 0, j = 0;
-  while (i < n && j < m) { if (a[i] === b[j]) { i++; j++; } else if (dp[i + 1][j] >= dp[i][j + 1]) removed.push(a[i++]); else added.push(b[j++]); }
+  while (i < n && j < m) { if (same(a[i], b[j])) { i++; j++; } else if (dp[i + 1][j] >= dp[i][j + 1]) removed.push(a[i++]); else added.push(b[j++]); }
   while (i < n) removed.push(a[i++]);
   while (j < m) added.push(b[j++]);
   return { removed, added };
