@@ -10,13 +10,15 @@ export default defineConfig({
   timeout: 300_000,
   expect: { timeout: 10_000 },
   retries: 0,
-  reporter: [["list"], ["json", { outputFile: "qa-report/results.json" }]],
+  reporter: [["list"], ["json", { outputFile: "qa-report/results.json" }], ...(process.env.CI ? [["html", { outputFolder: "playwright-report", open: "never" }]] : [])],
   outputDir: "qa-report/artifacts",
   use: { baseURL: `http://localhost:${PORT}`, trace: "off" },
   webServer: { command: `node qa/serve.mjs ${PORT}`, url: `http://localhost:${PORT}/`, reuseExistingServer: !process.env.CI, timeout: 30_000 },
-  // QA_BROWSERS=chromium runs Chromium only (e.g. on a machine where Playwright's WebKit cannot start). Default: both.
+  // QA_BROWSERS=chromium runs Chromium only (e.g. on a machine where Playwright's WebKit cannot start). Default: chromium and webkit;
+  // add firefox explicitly (QA_BROWSERS=chromium,webkit,firefox).
   projects: [
     { name: "chromium", use: { ...devices["Desktop Chrome"] } },
     { name: "webkit", use: { ...devices["Desktop Safari"] } },
+    { name: "firefox", use: { ...devices["Desktop Firefox"] } },
   ].filter((p) => (process.env.QA_BROWSERS ?? "chromium,webkit").split(",").includes(p.name)),
 });

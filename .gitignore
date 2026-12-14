@@ -14,3 +14,4 @@ assets-src/
 qa-report/
 qa-screenshots/
 test-results/
+playwright-report/
