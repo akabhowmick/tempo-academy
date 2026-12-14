@@ -6,15 +6,17 @@ export interface Crumb {
   to?: string; // omit on the current page
 }
 
-// The intro band at the top of every inner page: ivory, a small breadcrumb, an italic
-// eyebrow label in deep-sage, the H1, and a one-line intro. Home is always the first crumb.
+// The intro band at the top of every inner page: ivory, the H1 and a one-line intro.
+// `eyebrow` and `crumbs` are optional and render nothing when omitted. They are NOT passed by any page right now:
+// the production site has neither, so they stay out until the client approves the copy (see the "Restore production copy" commit).
+// When crumbs are given, Home is the first crumb.
 export default function PageIntro({
   eyebrow,
   title,
   crumbs = [],
   children,
 }: {
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
   crumbs?: Crumb[];
   children?: ReactNode;
@@ -22,17 +24,19 @@ export default function PageIntro({
   return (
     <div className="page-intro">
       <div className="wrap">
-        <nav className="crumbs" aria-label="Breadcrumb">
-          <ol>
-            <li><Link to="/">Home</Link></li>
-            {crumbs.map((c, i) => (
-              <li key={c.label} aria-current={i === crumbs.length - 1 ? "page" : undefined}>
-                {c.to ? <Link to={c.to}>{c.label}</Link> : c.label}
-              </li>
-            ))}
-          </ol>
-        </nav>
-        <p className="eyebrow">{eyebrow}</p>
+        {crumbs.length > 0 && (
+          <nav className="crumbs" aria-label="Breadcrumb">
+            <ol>
+              <li><Link to="/">Home</Link></li>
+              {crumbs.map((c, i) => (
+                <li key={c.label} aria-current={i === crumbs.length - 1 ? "page" : undefined}>
+                  {c.to ? <Link to={c.to}>{c.label}</Link> : c.label}
+                </li>
+              ))}
+            </ol>
+          </nav>
+        )}
+        {eyebrow && <p className="eyebrow">{eyebrow}</p>}
         <h1>{title}</h1>
         {children && <p className="intro-lede">{children}</p>}
       </div>

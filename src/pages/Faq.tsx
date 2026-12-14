@@ -279,7 +279,7 @@ export default function Faq() {
 
   return (
     <Layout>
-      <PageIntro eyebrow="Good to know" title="Frequently asked questions" crumbs={[{ label: "FAQ" }]}>
+      <PageIntro title="Frequently asked questions">
         Everything families usually ask about our classes, enrollment, scheduling, and approach.
       </PageIntro>
 

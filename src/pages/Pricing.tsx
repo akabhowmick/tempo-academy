@@ -19,7 +19,7 @@ export default function Pricing() {
 
   return (
     <Layout>
-      <PageIntro eyebrow="Rates" title="Pricing" crumbs={[{ label: "Pricing" }]}>
+      <PageIntro title="Pricing">
         Per-session rates by program and format. Contact us to confirm availability and find the right fit.
       </PageIntro>
 

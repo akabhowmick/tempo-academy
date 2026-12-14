@@ -8,7 +8,7 @@ export default function Accessibility() {
 
   return (
     <Layout>
-      <PageIntro eyebrow="Policies" title="Accessibility statement" crumbs={[{ label: "Accessibility" }]}>
+      <PageIntro title="Accessibility statement">
         Effective date: October 10, 2026 | Last updated: October 12, 2026
       </PageIntro>
       <section className="section">

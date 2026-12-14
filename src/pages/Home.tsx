@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 import Layout from "@/components/Layout";
 import ClosureBanner from "@/components/ClosureBanner";
-import SectionLabel from "@/components/SectionLabel";
 import BrandBand from "@/components/BrandBand";
 import { useSeo } from "@/lib/useSeo";
 import routeMeta from "@/lib/route-meta.json";
@@ -40,14 +39,13 @@ export default function Home() {
             source so screen readers meet the announcement and the heading first. Largest above-the-fold image:
             eager, high priority, preloaded in index.html. Lowercase fetchpriority because React 18 doesn't
             know the camelCase prop. */}
-        <img className="hero-photo" {...photo("hero-community.webp", 1200, [480, 800], SIZES.hero)} width={1200} height={900} {...{ fetchpriority: "high" }} alt="TEMPO students, families, and staff in green TEMPO shirts posing together in a big group at a trampoline park outing" />
+        <img className="hero-photo" {...photo("hero-community.webp", 1200, [480, 800], SIZES.hero)} width={1200} height={900} {...{ fetchpriority: "high" }} alt="TEMPO students, families, and staff in green TEMPO shirts posing together for a big group photo at a trampoline park outing" />
       </section>
 
       <section className="section">
         <div className="wrap">
           <div className="mission-row">
             <div className="section-head">
-              <SectionLabel n="01">Our approach</SectionLabel>
               <h2>Compassion meets expertise</h2>
               <p>Our mission is to provide a well-rounded, experiential education that fosters creativity, skill development, and personal growth through high-quality instruction in music, culinary arts, visual arts, and related disciplines. Every learner works with experienced instructors on a customized plan that builds confidence and essential life skills.</p>
             </div>
@@ -83,7 +81,6 @@ export default function Home() {
       <section className="section section-alt" aria-labelledby="programs-h">
         <div className="wrap">
           <div className="section-head">
-            <SectionLabel n="02">Programs</SectionLabel>
             <h2 id="programs-h">Programs for every kind of learner</h2>
             <p>Six hands-on programs taught by experienced instructors, including licensed NYS teachers and certified specialists.</p>
           </div>
@@ -105,7 +102,6 @@ export default function Home() {
       <section className="section section-green" aria-labelledby="faq-h">
         <div className="wrap">
           <div className="section-head">
-            <SectionLabel n="03">Questions</SectionLabel>
             <h2 id="faq-h">Common questions</h2>
           </div>
           <div className="faq">

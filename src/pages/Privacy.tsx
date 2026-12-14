@@ -11,7 +11,7 @@ export default function Privacy() {
 
   return (
     <Layout>
-      <PageIntro eyebrow="Policies" title="Website privacy policy" crumbs={[{ label: "Privacy" }]}>
+      <PageIntro title="Website privacy policy">
         Effective date: October 10, 2026 | Last updated: October 12, 2026
       </PageIntro>
       <section className="section">

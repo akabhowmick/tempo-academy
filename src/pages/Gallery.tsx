@@ -12,7 +12,7 @@ export default function Gallery() {
 
   return (
     <Layout>
-      <PageIntro eyebrow="Moments" title="Gallery" crumbs={[{ label: "Gallery" }]}>
+      <PageIntro title="Gallery">
         Moments from our classes and community. Pick a category to see all its photos.
       </PageIntro>
 

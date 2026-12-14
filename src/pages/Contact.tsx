@@ -64,7 +64,7 @@ export default function Contact() {
 
   return (
     <Layout>
-      <PageIntro eyebrow="Say hello" title="Contact us" crumbs={[{ label: "Contact" }]}>
+      <PageIntro title="Contact us">
         We meet by appointment only, no walk-ins. Call, email, or send the form and we will reply within one business day.
       </PageIntro>
 

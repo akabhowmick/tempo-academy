@@ -10,7 +10,7 @@ export default function Terms() {
 
   return (
     <Layout>
-      <PageIntro eyebrow="Policies" title="Terms of use" crumbs={[{ label: "Terms" }]}>
+      <PageIntro title="Terms of use">
         Effective date: October 10, 2026 | Last updated: October 12, 2026
       </PageIntro>
       <section className="section">

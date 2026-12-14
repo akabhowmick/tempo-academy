@@ -20,7 +20,7 @@ export default function TeamMember() {
 
   return (
     <Layout>
-      <PageIntro eyebrow="Meet the team" title={person.name} crumbs={[{ label: "About us", to: "/about" }, { label: person.name }]}>
+      <PageIntro title={person.name}>
         {[person.credentials, person.role].filter(Boolean).join(" · ")}
       </PageIntro>
 

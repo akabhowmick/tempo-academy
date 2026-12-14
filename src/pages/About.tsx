@@ -29,7 +29,7 @@ export default function About() {
 
   return (
     <Layout>
-      <PageIntro eyebrow="Who we are" title="About us" crumbs={[{ label: "About us" }]}>
+      <PageIntro title="About us">
         Compassion meets expertise. We provide experiential education that fosters creativity, skill development, and personal growth in a respectful, inclusive, and inspiring environment.
       </PageIntro>
 

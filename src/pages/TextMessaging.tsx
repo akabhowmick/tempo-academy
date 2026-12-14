@@ -10,7 +10,7 @@ export default function TextMessaging() {
 
   return (
     <Layout>
-      <PageIntro eyebrow="Policies" title="Text messaging policy" crumbs={[{ label: "Text messaging" }]}>
+      <PageIntro title="Text messaging policy">
         Effective date: October 12, 2026 | Last updated: October 12, 2026
       </PageIntro>
       <section className="section">

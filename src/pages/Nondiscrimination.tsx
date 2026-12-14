@@ -9,7 +9,7 @@ export default function Nondiscrimination() {
 
   return (
     <Layout>
-      <PageIntro eyebrow="Policies" title="Nondiscrimination statement" crumbs={[{ label: "Nondiscrimination" }]}>
+      <PageIntro title="Nondiscrimination statement">
         Effective date: October 10, 2026 | Last updated: October 12, 2026
       </PageIntro>
       <section className="section">

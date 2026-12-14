@@ -21,7 +21,7 @@ export default function GalleryCategory() {
 
   return (
     <Layout>
-      <PageIntro eyebrow="Photo album" title={category.title} crumbs={[{ label: "Gallery", to: "/gallery" }, { label: category.title }]}>
+      <PageIntro title={category.title}>
         {category.photos.length} photos from our classes and community.
       </PageIntro>
 

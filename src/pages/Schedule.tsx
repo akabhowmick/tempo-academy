@@ -38,7 +38,7 @@ export default function Schedule() {
 
   return (
     <Layout>
-      <PageIntro eyebrow="Plan your week" title="Schedule" crumbs={[{ label: "Schedule" }]}>
+      <PageIntro title="Schedule">
         Our upcoming events, closures, and regular weekly classes. Classes are by registration, so please <Link to="/contact">contact us</Link> to sign up or check availability.
       </PageIntro>
 

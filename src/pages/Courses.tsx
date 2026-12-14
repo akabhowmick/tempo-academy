@@ -11,7 +11,7 @@ export default function Courses() {
 
   return (
     <Layout>
-      <PageIntro eyebrow="What we teach" title="Courses" crumbs={[{ label: "Courses" }]}>
+      <PageIntro title="Courses">
         Hands-on programs taught by experienced instructors, with small group and 1:1 options.
         Every learner gets a plan built around their strengths and interests.
       </PageIntro>
