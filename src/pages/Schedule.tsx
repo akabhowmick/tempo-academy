@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import Layout from "@/components/Layout";
 import PageIntro from "@/components/PageIntro";
+import NewTabLink from "@/components/NewTabLink";
 import BrandBand from "@/components/BrandBand";
 import { useSeo } from "@/lib/useSeo";
 import routeMeta from "@/lib/route-meta.json";
@@ -24,7 +25,7 @@ function NoticeList({ items, empty }: { items: Notice[]; empty: ReactNode }) {
           {n.details && <p>{n.details}</p>}
           {n.link && (
             <p className="notice-link">
-              <a className="btn" href={n.link.href}>{n.link.label}</a>
+              <NewTabLink className="btn" href={n.link.href}>{n.link.label}</NewTabLink>
             </p>
           )}
         </li>

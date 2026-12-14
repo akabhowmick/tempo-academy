@@ -4,7 +4,7 @@
 import { test, expect } from "@playwright/test";
 import { appendFileSync, mkdirSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
-import { ALL_ROUTES, DATE_BANNER, DATE_NO_BANNER } from "../lib/routes.mjs";
+import { ALL_ROUTES, DATE_BANNER, DATE_NO_BANNER, DATE_EVENT } from "../lib/routes.mjs";
 import { applyMode, settle } from "../lib/modes.mjs";
 
 const require = createRequire(import.meta.url);
@@ -18,6 +18,9 @@ const STATES = [
   { id: "phone-320", w: 320 },
   { id: "banner-390", w: 390, date: DATE_BANNER },
   { id: "banner-1280", w: 1280, date: DATE_BANNER },
+  { id: "event-390", w: 390, date: DATE_EVENT, only: ["/schedule"] },
+  { id: "event-1280", w: 1280, date: DATE_EVENT, only: ["/schedule"] },
+  { id: "event-forced-colors-1280", w: 1280, date: DATE_EVENT, forcedColors: true, only: ["/schedule"] },
   { id: "menu-open-390", w: 390, menu: true },
   { id: "menu-open-320", w: 320, menu: true },
   { id: "text-spacing-390", w: 390, mode: "spacing" },
@@ -34,7 +37,7 @@ test.use({ bypassCSP: true });
 
 mkdirSync("qa-report", { recursive: true });
 for (const route of ALL_ROUTES) {
-  for (const st of STATES) {
+  for (const st of STATES.filter((x) => !x.only || x.only.includes(route))) {
     test(`axe ${route} ${st.id}`, async ({ page, browserName }) => {
       await page.clock.setFixedTime(st.date ?? DATE_NO_BANNER);
       const media = {};

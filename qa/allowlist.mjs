@@ -4,6 +4,7 @@ export const ALLOW = {
   // Elements that are deliberately off-screen or visually hidden until needed. They are excluded from the
   // "wider than viewport" and hit-area checks (but the skip link IS checked when focused, in keyboard.spec).
   offscreen: [
+    ".visually-hidden", // screen-reader-only text such as "(opens in a new tab)": a 1px clipped box on purpose
     ".skip", // "Skip to content": parked off-screen until it receives focus
     ".hp", // FormSubmit honeypot field: off-screen on purpose, aria-hidden, tabindex -1
   ],

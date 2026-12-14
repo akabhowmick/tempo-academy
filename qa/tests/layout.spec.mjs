@@ -1,6 +1,6 @@
 // Geometry checks for every route, at every width, in every stress mode, in Chromium and WebKit.
 import { test, expect } from "@playwright/test";
-import { ALL_ROUTES, VIEWPORTS, TOUCH_MAX_WIDTH, DATE_BANNER, DATE_NO_BANNER } from "../lib/routes.mjs";
+import { ALL_ROUTES, VIEWPORTS, TOUCH_MAX_WIDTH, DATE_BANNER, DATE_NO_BANNER, DATE_EVENT } from "../lib/routes.mjs";
 import { probe, probeBottom } from "../lib/probe.mjs";
 import { applyMode, settle, loadAll } from "../lib/modes.mjs";
 import { ALLOW } from "../allowlist.mjs";
@@ -13,6 +13,11 @@ const VARIANTS = [
   { id: "text-spacing-1.4.12", mode: "spacing", date: DATE_NO_BANNER },
   { id: "banner+font-24px", mode: "font24", date: DATE_BANNER },
   { id: "webfonts-blocked", mode: "normal", date: DATE_NO_BANNER, blockFonts: true },
+  // The event notice (with its new-tab sign-up button) only exists on /schedule between now and 2026-12-12.
+  { id: "event-present", mode: "normal", date: DATE_EVENT, only: ["/schedule"] },
+  { id: "event+text-zoom-200", mode: "text200", date: DATE_EVENT, only: ["/schedule"] },
+  { id: "event+font-24px", mode: "font24", date: DATE_EVENT, only: ["/schedule"] },
+  { id: "event+text-spacing-1.4.12", mode: "spacing", date: DATE_EVENT, only: ["/schedule"] },
 ];
 const KEYS = ["hscroll", "wide", "headerOverlap", "headerTall", "textOverlap", "clipped", "offscreenText", "hit"];
 
@@ -36,7 +41,7 @@ async function run(page, vp, route) {
 }
 
 for (const route of ALL_ROUTES) {
-  for (const v of VARIANTS) {
+  for (const v of VARIANTS.filter((x) => !x.only || x.only.includes(route))) {
     test(`layout ${route} ${v.id}`, async ({ page }) => {
       await page.clock.setFixedTime(v.date);
       if (v.blockFonts) await page.route("**/*.{woff2,woff}", (r) => r.abort());

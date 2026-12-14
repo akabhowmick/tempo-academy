@@ -22,3 +22,6 @@ export const TOUCH_MAX_WIDTH = 1024;
  *  (ends 2026-12-02) is absent on the first date and present on the second. */
 export const DATE_NO_BANNER = new Date("2026-12-14T12:00:00");
 export const DATE_BANNER = new Date("2026-11-25T12:00:00");
+/** The Dec 12 2026 event is on /schedule until its end date, with its sign-up link (a forms.gle link that opens in a new tab).
+ *  None of the other dates show it, so anything about that link has to be tested on this one. */
+export const DATE_EVENT = new Date("2026-12-10T12:00:00");
