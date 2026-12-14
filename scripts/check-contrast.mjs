@@ -12,10 +12,13 @@
 //   4. The hero photo overlay: white text sits on a photo there, so the overlay stops in tokens.css are
 //      read and applied to (a) the worst possible photo pixel, pure white, and (b) every pixel of the
 //      real hero photo at several crops. White text must stay at 4.5:1 at every point.
+//   4b. Rendered pixels (scripts/contrast-pixels.mjs): every line of text that has a photo behind it, on every route,
+//      at every tested width, measured against the real rendered pixels (worst pixel wins). Needs dist/.
 //   5. Guard rails: sage is never text or a button fill; forest only on the hero, brand band and footer;
 //      deep-sage fills only on buttons; square buttons; self-hosted fonts; the focus ring; no raw colors
 //      outside tokens.css; theme-color and the manifest follow the tokens.
 import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
+import { spawnSync } from "node:child_process";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -214,7 +217,8 @@ else {
   const worstWhite = ratioL(textL, lumRGB(blend(minA, [255, 255, 255])));
   checkValue(`hero overlay: white text over a pure-white photo pixel, weakest stop (${Math.round(minA * 100)}%)`, worstWhite, 4.5, "worst case, any photo");
   // (b) every pixel of the real photo, at several hero crops (object-fit: cover, object-position from index.css).
-  const imgRel = read("src/pages/Home.tsx").match(/className="hero-photo"\s+src="\/([^"]+)"/)?.[1];
+  const heroFile = read("src/pages/Home.tsx").match(/className="hero-photo"\s+\{\.\.\.photo\("([^"]+)"/)?.[1];
+  const imgRel = heroFile && `assets/${heroFile}`;
   const pos = css.match(/\.hero-photo\{[^}]*object-position:\s*([\d.]+%|\w+)\s+([\d.]+)%/);
   const px = pos && pos[1] === "center" ? 0.5 : pos ? parseFloat(pos[1]) / 100 : 0.5;
   const py = pos ? parseFloat(pos[2]) / 100 : 0.5;
@@ -307,11 +311,31 @@ expect("index.html theme-color", theme, "--color-surface");
 expect("site.webmanifest theme_color", mani.theme_color, "--color-surface");
 expect("site.webmanifest background_color", mani.background_color, "--color-surface");
 
+// ---- 4b. Rendered pixels behind text over images (all routes, all widths) ----
+const pixelProblems = [];
+let pixelSummary = null;
+if (process.env.CHECK_CONTRAST_STATIC === "1") {
+  console.log("CHECK_CONTRAST_STATIC=1: skipping the rendered-pixel pass (not allowed in CI; the full check is the default).");
+} else {
+  if (!existsSync(join(ROOT, "dist/index.html"))) {
+    console.log("dist/ is missing: building so the rendered-pixel pass can run...");
+    const b = spawnSync("npm", ["run", "build"], { cwd: ROOT, stdio: "inherit" });
+    if (b.status !== 0) pixelProblems.push("npm run build failed, so text over photos could not be measured");
+  }
+  if (!pixelProblems.length) {
+    const { runPixelContrast } = await import("./contrast-pixels.mjs");
+    const px = await runPixelContrast();
+    pixelSummary = px.summary;
+    pixelProblems.push(...px.problems);
+  }
+}
+
 // ---- Report ----
 const w = Math.max(...results.map((r) => r.label.length));
 for (const r of results) console.log(`${r.ok ? "PASS" : "FAIL"}  ${r.r.toFixed(2).padStart(5)} (need ${r.need})  ${r.label.padEnd(w)}  ${r.bg ? `${r.fg} on ${r.bg}` : r.fg}`);
+if (pixelSummary) console.log(`${pixelProblems.length ? "FAIL" : "PASS"}  ${pixelSummary.worst.toFixed(2)} (need 4.5, 3 for large)  rendered pixels: ${pixelSummary.runs} text lines over photos on ${[...pixelSummary.routesWithImageText].join(", ")}, ${pixelSummary.pixels} pixels, 13 widths  worst: ${pixelSummary.worstWhere}`);
 console.log(`\n${results.length} checks (${scanned} from scanning index.css, ${footerColors} footer colors, ${overlay.length} overlay stops).`);
-const sections = [["Contract failures (tokens.css drifted from BRAND.md)", contract], ["Footer failures", footerProblems], ["Hero overlay failures", overlayProblems], ["Guard rail failures", guard]];
+const sections = [["Contract failures (tokens.css drifted from BRAND.md)", contract], ["Footer failures", footerProblems], ["Hero overlay failures", overlayProblems], ["Text over photos, measured on rendered pixels", pixelProblems], ["Guard rail failures", guard]];
 let problems = 0;
 for (const [title, list] of sections) {
   if (!list.length) continue;

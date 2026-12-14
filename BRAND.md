@@ -78,6 +78,12 @@ Self-hosted through npm (`@fontsource*`), imported in `src/main.tsx`. **No Googl
 | Korean headings (fallback) | **Gowun Batang** |
 | Body | **Pretendard Variable** (`dynamic-subset.css`, so browsers fetch only the glyph ranges a page uses) |
 
+While a font loads (`font-display: swap`) the page shows a **metric-matched fallback** ("Pretendard Fallback" = Arial, "Cormorant Fallback" =
+Times New Roman, regular and italic), declared in `index.css` with `size-adjust`, `ascent-override`, `descent-override` and `line-gap-override`
+measured from the font files, so the swap moves nothing (CLS is under 0.02 on every route; `npm run qa` checks it). The two files every page
+needs first (Pretendard's Latin subset and Cormorant regular) are `<link rel="preload">`ed into each prerendered page by
+`scripts/prerender.mjs`, which finds their hashed names in the built CSS and fails the build if it cannot.
+
 Heading scale (desktop, scaling down on mobile with `clamp()`):
 
 | Element | Desktop | Mobile floor |
@@ -87,13 +93,27 @@ Heading scale (desktop, scaling down on mobile with `clamp()`):
 | Section `h2` | 44 to 48px | 32px |
 | Card `h3` | 26px | 22px |
 
-## Header
+## Header and layout tokens
+
+Layout tokens live in the **site-specific block** of `tokens.css` (they are not part of the palette shared with tempo-aba), all in `rem`:
+`--header-min-height` (4.25rem, 5.25rem from 48em), `--header-height`, `--callbar-height`, `--space-1` to `--space-5`, `--hero-gap`, `--tap-min` (44px).
+`--header-height` and `--callbar-height` are **measured**: `Header.tsx` and `CallBar.tsx` publish the real heights with a `ResizeObserver`, starting from
+the static values, so a wrapped wordmark or a larger font can never make the header cover content. The hero's `padding-top` is `--header-height`, its
+first text starts `--hero-gap` below that, and `html` has `scroll-padding-top: header height + space` and `scroll-padding-bottom: call bar height + space`
+so anchors and keyboard focus are never hidden behind the sticky header or the call bar (WCAG 2.4.11).
+
+The wordmark never wraps: its font size is `clamp(.8rem, (100cqw - 9.3rem) / 12.9, 1.3rem)` against the header's width, which fits the full name, the logo
+mark and the Menu button on one line from 320px up (13.3px at 320, 1.3rem from about 410px). Only when text is scaled up so far that this formula would fall
+below its floor (a phone with a large default font) may it wrap. The header collapses to the Menu button by a **container query in rem**
+(`@container site-header (max-width: 66.25rem)`), so it also collapses when the reader's text is larger. On short viewports (under 30em tall: landscape
+phones, 400% zoom) the sticky header and fixed call bar scroll with the page.
 
 - **Home**: transparent, absolutely positioned over the hero photo, **white** nav links, outlined contact button (white edge).
 - **Inner pages**: sticky, `--color-header-bg` (page at 94%) with an 8px backdrop blur, **ink** nav links at 15px, a 1px bottom
   border at 16% ink, and an outlined contact button (deep-sage border and text).
 - **Mobile menu open**: the header and panel become solid **warm-ivory** with ink text, on every page including Home. Links are
-  divided by hairlines.
+  divided by hairlines. Tab and Shift+Tab cycle inside the header while it is open, Escape closes it and returns focus to the Menu button,
+  and the button carries `aria-expanded` and `aria-controls`.
 
 ## Page rhythm
 
@@ -180,6 +200,27 @@ Exits non-zero on any failure. It checks:
 Also run before a PR that touches layout or color: `npm run build`, and axe on every route at 1280 and 390 wide (including the
 mobile menu open). The check script does not replace axe: axe cannot compute contrast for text over a photo, which is why the
 overlay check samples the photo itself.
+
+## The QA suite (`npm run qa` and friends)
+
+Playwright tests in `qa/tests/`, run against `qa/serve.mjs`, a static server that behaves like Netlify (headers from `netlify.toml` including the real
+CSP, brotli, true 404 for unknown paths). Every route in `public/sitemap.xml` plus `/thanks` and a 404 path is covered.
+
+| Command | What it does |
+|---|---|
+| `npm run qa` | Builds, then runs every spec below. `QA_BROWSERS=chromium` limits it to Chromium. |
+| `npm run qa:report` | Results table by spec and browser, and the triage of axe's "needs review" items. |
+| `npm run qa:lighthouse` | Lighthouse (mobile, simulated slow 4G) on every route. Fails under Performance 90, Accessibility / Best Practices / SEO 100. |
+| `npm run qa:screenshots` | Every route at 360, 768 and 1440 plus the menu open at 360, into `qa-screenshots/`, with a contact sheet (`index.html`, `contact-sheet.pdf`). |
+| `npm run check:content` | Renders production and this build, diffs visible text and image alt text per route, fails on anything not in `qa/content-allowlist.json`. |
+| `npm run check:contrast` | Tokens, pairs, footer, overlay, and the **rendered pixels** behind every line of text that sits on a photo. |
+
+Specs: `layout` (no horizontal scroll, nothing wider than the viewport, no overlap between the header and the first content or between any two text
+lines, no clipped text, 44px touch targets, CLS under 0.02; at 13 widths including 667x375 landscape, with text zoom 200%, 24px root font, the WCAG 1.4.12
+text-spacing override, web fonts blocked, the announcement present, and 400% reflow), `states` (menu open at every width, announcement present/absent,
+hover and focus styles, the contact form's error state), `keyboard`, `axe` (14 states per route, including WCAG 2.2 AA and best-practice rules),
+`structure` (headings, landmarks, titles, link text, alt text, new-tab links, motion, forced-colors, prefers-contrast, color-scheme) and `site`
+(console, network, links, headers, 404, robots/sitemap). Exceptions are in `qa/allowlist.mjs`, each with the reason; do not add one to get a run green.
 
 ## Keeping the sites in sync
 

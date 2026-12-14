@@ -9,7 +9,13 @@
     "postbuild": "node scripts/prerender.mjs",
     "preview": "vite preview",
     "optimize": "node scripts/optimize-images.mjs",
-    "check:contrast": "node scripts/check-contrast.mjs"
+    "check:contrast": "node scripts/check-contrast.mjs",
+    "qa": "npm run build && playwright test",
+    "qa:lighthouse": "node qa/lighthouse.mjs",
+    "qa:screenshots": "node qa/screenshots.mjs",
+    "qa:report": "node qa/report.mjs",
+    "check:content": "node qa/check-content.mjs",
+    "qa:deadcss": "node qa/dead-css.mjs"
   },
   "dependencies": {
     "@fontsource-variable/pretendard": "^5.2.2",
@@ -20,9 +26,13 @@
     "react-router-dom": "^6.26.2"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.0",
     "@types/react": "^18.3.11",
     "@types/react-dom": "^18.3.1",
     "@vitejs/plugin-react": "^4.3.2",
+    "axe-core": "^4.14.1",
+    "chrome-launcher": "^1.2.3",
+    "lighthouse": "^12.8.2",
     "sharp": "^0.35.5",
     "typescript": "^5.6.3",
     "vite": "^5.4.8"
