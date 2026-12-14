@@ -6,6 +6,7 @@ import { useSeo } from "@/lib/useSeo";
 import routeMeta from "@/lib/route-meta.json";
 import { GALLERY } from "@/lib/gallery";
 import NotFound from "@/pages/NotFound";
+import { photo, SIZES } from "@/lib/img";
 
 const META = routeMeta as Record<string, { title: string; description: string }>;
 
@@ -29,7 +30,7 @@ export default function GalleryCategory() {
           <div className="gallery-grid">
             {category.photos.map((p) => (
               <figure key={p.img}>
-                <img src={`/assets/${p.img}`} width={800} height={800} loading="lazy" alt={p.alt} />
+                <img {...photo(p.img, 800, [400], SIZES.tiles)} width={800} height={800} loading="lazy" alt={p.alt} />
               </figure>
             ))}
           </div>

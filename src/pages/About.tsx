@@ -5,12 +5,13 @@ import BrandBand from "@/components/BrandBand";
 import { useSeo } from "@/lib/useSeo";
 import routeMeta from "@/lib/route-meta.json";
 import { LEADERSHIP, INSTRUCTORS, firstName, initials, type Person } from "@/lib/team";
+import { photo, SIZES } from "@/lib/img";
 
 function PersonCard({ p }: { p: Person }) {
   return (
     <div className="person">
       {p.img ? (
-        <img src={`/assets/${p.img}`} width={600} height={600} loading="lazy" alt={p.imgAlt ?? `Portrait of ${p.name}`} />
+        <img {...photo(p.img, 600, [200], SIZES.avatar)} width={600} height={600} loading="lazy" alt={p.imgAlt ?? `Portrait of ${p.name}`} />
       ) : (
         <span className="initials" aria-hidden="true">{initials(p)}</span>
       )}

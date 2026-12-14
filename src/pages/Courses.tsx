@@ -4,6 +4,7 @@ import PageIntro from "@/components/PageIntro";
 import BrandBand from "@/components/BrandBand";
 import { useSeo } from "@/lib/useSeo";
 import routeMeta from "@/lib/route-meta.json";
+import { photo, SIZES } from "@/lib/img";
 
 export default function Courses() {
   useSeo({ path: "/courses", ...routeMeta["/courses"] });
@@ -19,7 +20,7 @@ export default function Courses() {
         <div className="wrap grid-2 art-grid">
           <img
             className="art-photo"
-            src="/assets/program-art.webp"
+            {...photo("program-art.webp", 1200, [480, 800], SIZES.half)}
             width={1200}
             height={900}
             loading="lazy"
@@ -47,7 +48,7 @@ export default function Courses() {
           </div>
           <figure className="art-extra">
             <img
-              src="/assets/program-tshirt.webp"
+              {...photo("program-tshirt.webp", 1200, [480, 800], SIZES.half)}
               width={1200}
               height={900}
               loading="lazy"
@@ -77,7 +78,7 @@ export default function Courses() {
             </Link>
           </div>
           <img
-            src="/assets/program-cooking.webp"
+            {...photo("program-cooking.webp", 1200, [480, 800], SIZES.half)}
             width={1200}
             height={900}
             loading="lazy"
@@ -89,7 +90,7 @@ export default function Courses() {
       <section className="section section-green" id="dance" aria-labelledby="dance-h">
         <div className="wrap grid-2">
           <img
-            src="/assets/program-dance.webp"
+            {...photo("program-dance.webp", 1200, [480, 800], SIZES.half)}
             width={1200}
             height={900}
             loading="lazy"
@@ -132,7 +133,7 @@ export default function Courses() {
             </Link>
           </div>
           <img
-            src="/assets/program-computer-science.webp"
+            {...photo("program-computer-science.webp", 1200, [480, 800], SIZES.half)}
             width={1200}
             height={900}
             loading="lazy"
@@ -144,7 +145,7 @@ export default function Courses() {
       <section className="section section-alt" id="cafe" aria-labelledby="cafe-h">
         <div className="wrap grid-2">
           <img
-            src="/assets/program-cafe.webp"
+            {...photo("program-cafe.webp", 620, [480], SIZES.half)}
             width={620}
             height={465}
             loading="lazy"
@@ -182,7 +183,7 @@ export default function Courses() {
             </Link>
           </div>
           <img
-            src="/assets/program-makeup.webp"
+            {...photo("program-makeup.webp", 616, [480], SIZES.half)}
             width={616}
             height={462}
             loading="lazy"

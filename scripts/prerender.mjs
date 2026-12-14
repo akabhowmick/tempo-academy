@@ -11,7 +11,7 @@
 // Every real route gets a file, including noindex ones like /thanks (with a
 // robots noindex tag), because netlify.toml's catch-all fallback now answers
 // with a 404 status: any route without a file here would 404 in production.
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -46,13 +46,28 @@ function upsertCanonical(html, href) {
   return html.replace("</head>", `${newTag}\n</head>`);
 }
 
+/** The two font files every page needs before first paint: the Latin subsets of Pretendard Variable (body) and
+ *  Cormorant Garamond regular (headings). Found by reading the built CSS, because their file names carry a content hash. */
+function aboveTheFoldFonts() {
+  const dir = join(DIST, "assets");
+  const css = readdirSync(dir).filter((f) => f.endsWith(".css")).map((f) => readFileSync(join(dir, f), "utf8")).join("\n");
+  const faces = css.match(/@font-face\{[^}]*\}/g) ?? [];
+  const urlOf = (face) => face.match(/url\(([^)]+\.woff2)\)/)?.[1];
+  const pretendard = faces.find((f) => /Pretendard Variable/.test(f) && /U\+20-22/.test(f));
+  const cormorant = faces.find((f) => /Cormorant Garamond/.test(f) && /font-style:normal/.test(f) && /latin-400-normal/.test(f));
+  const urls = [pretendard, cormorant].map((f) => f && urlOf(f)).filter(Boolean);
+  if (urls.length !== 2) throw new Error(`prerender: could not find the two above-the-fold font files in the built CSS (found ${urls.length})`);
+  return urls.map((u) => `<link rel="preload" href="${u}" as="font" type="font/woff2" crossorigin>`).join("\n");
+}
+
 function main() {
   const indexPath = join(DIST, "index.html");
   if (!existsSync(indexPath)) {
     console.error(`prerender: ${indexPath} not found. Run "npm run build" first.`);
     process.exit(1);
   }
-  const template = readFileSync(indexPath, "utf8");
+  const fontPreloads = aboveTheFoldFonts();
+  const template = readFileSync(indexPath, "utf8").replace("</head>", `${fontPreloads}\n</head>`);
 
   const routeMeta = JSON.parse(readFileSync(join(ROOT, "src/lib/route-meta.json"), "utf8"));
   // "/404" is the NotFound page's metadata, not a URL: unknown paths get the

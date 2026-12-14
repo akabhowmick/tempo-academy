@@ -5,6 +5,7 @@ import BrandBand from "@/components/BrandBand";
 import { useSeo } from "@/lib/useSeo";
 import routeMeta from "@/lib/route-meta.json";
 import { GALLERY } from "@/lib/gallery";
+import { photo, SIZES } from "@/lib/img";
 
 export default function Gallery() {
   useSeo({ path: "/gallery", ...routeMeta["/gallery"] });
@@ -22,7 +23,7 @@ export default function Gallery() {
               <Link className="gallery-link" to={`/gallery/${c.slug}`} key={c.slug}>
                 <figure>
                   {/* The caption names the link, so the cover photo is decorative here. */}
-                  <img src={`/assets/${c.photos[0].img}`} width={800} height={800} loading="lazy" alt="" />
+                  <img {...photo(c.photos[0].img, 800, [400], SIZES.tiles)} width={800} height={800} loading="lazy" alt="" />
                   <figcaption>
                     <strong>{c.title}</strong> · {c.photos.length} photos
                   </figcaption>

@@ -5,6 +5,7 @@ import SectionLabel from "@/components/SectionLabel";
 import BrandBand from "@/components/BrandBand";
 import { useSeo } from "@/lib/useSeo";
 import routeMeta from "@/lib/route-meta.json";
+import { photo, SIZES } from "@/lib/img";
 
 const PROGRAMS = [
   { img: "program-art.webp", w: 1200, h: 900, title: "Art & Design", desc: "Drawing, painting, sculpture, and crafting, from beginner 1:1 instruction to advanced group projects.", href: "/courses#art", alt: "A student painting a bright red and yellow flower still life on canvas" },
@@ -39,7 +40,7 @@ export default function Home() {
             source so screen readers meet the announcement and the heading first. Largest above-the-fold image:
             eager, high priority, preloaded in index.html. Lowercase fetchpriority because React 18 doesn't
             know the camelCase prop. */}
-        <img className="hero-photo" src="/assets/hero-community.webp" width={1200} height={900} {...{ fetchpriority: "high" }} alt="TEMPO students, families, and staff in green TEMPO shirts posing together in a big group at a trampoline park outing" />
+        <img className="hero-photo" {...photo("hero-community.webp", 1200, [480, 800], SIZES.hero)} width={1200} height={900} {...{ fetchpriority: "high" }} alt="TEMPO students, families, and staff in green TEMPO shirts posing together in a big group at a trampoline park outing" />
       </section>
 
       <section className="section">
@@ -89,7 +90,7 @@ export default function Home() {
           <div className="grid-3">
             {PROGRAMS.map((c) => (
               <article className="card" key={c.title}>
-                <img src={`/assets/${c.img}`} width={c.w} height={c.h} loading="lazy" alt={c.alt} />
+                <img {...photo(c.img, c.w, [480, 800], SIZES.cards3)} width={c.w} height={c.h} loading="lazy" alt={c.alt} />
                 <div className="card-body">
                   <h3>{c.title}</h3>
                   <p>{c.desc}</p>
