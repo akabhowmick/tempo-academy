@@ -1,4 +1,5 @@
 import Layout from "@/components/Layout";
+import PageIntro from "@/components/PageIntro";
 import { useSeo } from "@/lib/useSeo";
 import routeMeta from "@/lib/route-meta.json";
 
@@ -7,12 +8,9 @@ export default function Accessibility() {
 
   return (
     <Layout>
-      <div className="page-hero">
-        <div className="wrap">
-          <h1>Accessibility statement</h1>
-          <p>Effective date: October 10, 2026 | Last updated: October 12, 2026</p>
-        </div>
-      </div>
+      <PageIntro eyebrow="Policies" title="Accessibility statement" crumbs={[{ label: "Accessibility" }]}>
+        Effective date: October 10, 2026 | Last updated: October 12, 2026
+      </PageIntro>
       <section className="section">
         <div className="wrap prose">
           <h2>Our commitment</h2>

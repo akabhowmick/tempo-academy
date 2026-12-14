@@ -1,4 +1,5 @@
 import Layout from "@/components/Layout";
+import PageIntro from "@/components/PageIntro";
 import { useSeo } from "@/lib/useSeo";
 import routeMeta from "@/lib/route-meta.json";
 
@@ -10,12 +11,9 @@ export default function Privacy() {
 
   return (
     <Layout>
-      <div className="page-hero">
-        <div className="wrap">
-          <h1>Website privacy policy</h1>
-          <p>Effective date: October 10, 2026 | Last updated: October 12, 2026</p>
-        </div>
-      </div>
+      <PageIntro eyebrow="Policies" title="Website privacy policy" crumbs={[{ label: "Privacy" }]}>
+        Effective date: October 10, 2026 | Last updated: October 12, 2026
+      </PageIntro>
       <section className="section">
         <div className="wrap prose">
           <h2>Welcome</h2>

@@ -1,4 +1,5 @@
 import Layout from "@/components/Layout";
+import PageIntro from "@/components/PageIntro";
 import { useSeo } from "@/lib/useSeo";
 import routeMeta from "@/lib/route-meta.json";
 
@@ -9,12 +10,9 @@ export default function Terms() {
 
   return (
     <Layout>
-      <div className="page-hero">
-        <div className="wrap">
-          <h1>Terms of use</h1>
-          <p>Effective date: October 10, 2026 | Last updated: October 12, 2026</p>
-        </div>
-      </div>
+      <PageIntro eyebrow="Policies" title="Terms of use" crumbs={[{ label: "Terms" }]}>
+        Effective date: October 10, 2026 | Last updated: October 12, 2026
+      </PageIntro>
       <section className="section">
         <div className="wrap prose">
           <h2>Welcome</h2>

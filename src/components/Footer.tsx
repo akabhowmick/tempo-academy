@@ -7,12 +7,12 @@ export default function Footer() {
       <div className="wrap">
         <div className="footer-grid">
           <div>
-            <h3>TEMPO Community Academy</h3>
+            <h2>TEMPO Community Academy</h2>
             <p>Personalized creative and enrichment programs in Bayside, Queens.</p>
             <p className="values">Trust<br />Empowerment<br />Motivation<br />Passion<br />Opportunity</p>
           </div>
           <div>
-            <h3>Visit</h3>
+            <h2>Visit</h2>
             <ul>
               <li>214-22 42nd Ave<br />Bayside, NY 11361</li>
               <li><a href="https://www.google.com/maps/search/?api=1&query=214-22+42nd+Ave+Bayside+NY+11361">Get directions</a></li>
@@ -23,7 +23,7 @@ export default function Footer() {
             </ul>
           </div>
           <div>
-            <h3>Hours</h3>
+            <h2>Hours</h2>
             <ul>
               <li>Mon to Fri: 10 AM to 6 PM</li>
               <li>Saturday: 12 to 6 PM</li>
@@ -31,7 +31,7 @@ export default function Footer() {
             </ul>
           </div>
           <div>
-            <h3>Explore</h3>
+            <h2>Explore</h2>
             <ul>
               <li><Link to="/courses">Courses</Link></li>
               <li><Link to="/schedule">Schedule</Link></li>

@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom";
 import Layout from "@/components/Layout";
+import PageIntro from "@/components/PageIntro";
+import BrandBand from "@/components/BrandBand";
 import { useSeo } from "@/lib/useSeo";
 import routeMeta from "@/lib/route-meta.json";
 import { GALLERY } from "@/lib/gallery";
@@ -9,12 +11,9 @@ export default function Gallery() {
 
   return (
     <Layout>
-      <div className="page-hero">
-        <div className="wrap">
-          <h1>Gallery</h1>
-          <p>Moments from our classes and community. Pick a category to see all its photos.</p>
-        </div>
-      </div>
+      <PageIntro eyebrow="Moments" title="Gallery" crumbs={[{ label: "Gallery" }]}>
+        Moments from our classes and community. Pick a category to see all its photos.
+      </PageIntro>
 
       <section className="section">
         <div className="wrap">
@@ -34,17 +33,7 @@ export default function Gallery() {
         </div>
       </section>
 
-      <section className="section">
-        <div className="wrap">
-          <div className="cta-band">
-            <div>
-              <h2>Want to see it in person?</h2>
-              <p>Book an appointment and visit the studio.</p>
-            </div>
-            <Link className="btn" to="/contact">Get in touch</Link>
-          </div>
-        </div>
-      </section>
+      <BrandBand title="Want to see it in person?" text="Book an appointment and visit the studio." to="/contact" cta="Get in touch" />
     </Layout>
   );
 }

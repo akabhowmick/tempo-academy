@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom";
 import Layout from "@/components/Layout";
+import PageIntro from "@/components/PageIntro";
+import BrandBand from "@/components/BrandBand";
 import { useSeo } from "@/lib/useSeo";
 import routeMeta from "@/lib/route-meta.json";
 
@@ -17,12 +19,9 @@ export default function Pricing() {
 
   return (
     <Layout>
-      <div className="page-hero">
-        <div className="wrap">
-          <h1>Pricing</h1>
-          <p>Per-session rates by program and format. Contact us to confirm availability and find the right fit.</p>
-        </div>
-      </div>
+      <PageIntro eyebrow="Rates" title="Pricing" crumbs={[{ label: "Pricing" }]}>
+        Per-session rates by program and format. Contact us to confirm availability and find the right fit.
+      </PageIntro>
 
       <section className="section">
         <div className="wrap">
@@ -45,17 +44,7 @@ export default function Pricing() {
         </div>
       </section>
 
-      <section className="section">
-        <div className="wrap">
-          <div className="cta-band">
-            <div>
-              <h2>Questions about pricing?</h2>
-              <p>We are happy to walk you through options by phone or email.</p>
-            </div>
-            <Link className="btn" to="/contact">Contact us</Link>
-          </div>
-        </div>
-      </section>
+      <BrandBand title="Questions about pricing?" text="We are happy to walk you through options by phone or email." to="/contact" cta="Contact us" />
     </Layout>
   );
 }

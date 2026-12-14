@@ -11,7 +11,9 @@ const LINKS = [
   { to: "/faq", label: "FAQ" },
 ];
 
-export default function Header() {
+// `overHero`: the home page's header is transparent over the hero photo with white links and an
+// outlined contact button. Inner pages, and any page while the mobile menu is open, get the solid header.
+export default function Header({ overHero = false }: { overHero?: boolean }) {
   const [open, setOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
 
@@ -31,7 +33,7 @@ export default function Header() {
   return (
     <>
       <a className="skip" href="#main">Skip to content</a>
-      <header className="site-header">
+      <header className={`site-header${overHero ? " site-header--hero" : ""}${open ? " is-open" : ""}`}>
         <div className="wrap header-row">
           <Link className="brand" to="/" aria-label="TEMPO Community Academy home">
             <img src="/assets/logo.webp" width={48} height={48} alt="" />

@@ -1,4 +1,5 @@
 import Layout from "@/components/Layout";
+import PageIntro from "@/components/PageIntro";
 import { useSeo } from "@/lib/useSeo";
 import routeMeta from "@/lib/route-meta.json";
 
@@ -9,12 +10,9 @@ export default function TextMessaging() {
 
   return (
     <Layout>
-      <div className="page-hero">
-        <div className="wrap">
-          <h1>Text messaging policy</h1>
-          <p>Effective date: October 12, 2026 | Last updated: October 12, 2026</p>
-        </div>
-      </div>
+      <PageIntro eyebrow="Policies" title="Text messaging policy" crumbs={[{ label: "Text messaging" }]}>
+        Effective date: October 12, 2026 | Last updated: October 12, 2026
+      </PageIntro>
       <section className="section">
         <div className="wrap prose">
           <p>TEMPO Community Academy, LLC (&ldquo;TEMPO,&rdquo; &ldquo;we,&rdquo; &ldquo;our,&rdquo; or &ldquo;us&rdquo;) may communicate with students, families, and prospective families by text message when appropriate and with the recipient&apos;s consent.</p>

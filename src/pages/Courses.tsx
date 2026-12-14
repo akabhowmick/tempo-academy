@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom";
 import Layout from "@/components/Layout";
+import PageIntro from "@/components/PageIntro";
+import BrandBand from "@/components/BrandBand";
 import { useSeo } from "@/lib/useSeo";
 import routeMeta from "@/lib/route-meta.json";
 
@@ -8,15 +10,10 @@ export default function Courses() {
 
   return (
     <Layout>
-      <div className="page-hero">
-        <div className="wrap">
-          <h1>Courses</h1>
-          <p>
-            Hands-on programs taught by experienced instructors, with small group and 1:1 options.
-            Every learner gets a plan built around their strengths and interests.
-          </p>
-        </div>
-      </div>
+      <PageIntro eyebrow="What we teach" title="Courses" crumbs={[{ label: "Courses" }]}>
+        Hands-on programs taught by experienced instructors, with small group and 1:1 options.
+        Every learner gets a plan built around their strengths and interests.
+      </PageIntro>
 
       <section className="section" id="art" aria-labelledby="art-h">
         <div className="wrap grid-2 art-grid">
@@ -27,7 +24,6 @@ export default function Courses() {
             height={900}
             loading="lazy"
             alt="A student painting a bright red and yellow flower still life on canvas"
-            style={{ borderRadius: 24 }}
           />
           <div className="art-text">
             <h2 id="art-h">Art &amp; Design</h2>
@@ -56,7 +52,6 @@ export default function Courses() {
               height={900}
               loading="lazy"
               alt="An instructor showing a student how to use a heat press to make a custom T-shirt"
-              style={{ borderRadius: 24 }}
             />
             <figcaption>T-shirt Making &amp; Design class</figcaption>
           </figure>
@@ -87,12 +82,11 @@ export default function Courses() {
             height={900}
             loading="lazy"
             alt="An instructor guiding students as they shape songpyeon rice cakes from bowls of dough"
-            style={{ borderRadius: 24 }}
           />
         </div>
       </section>
 
-      <section className="section" id="dance" aria-labelledby="dance-h">
+      <section className="section section-green" id="dance" aria-labelledby="dance-h">
         <div className="wrap grid-2">
           <img
             src="/assets/program-dance.webp"
@@ -100,7 +94,6 @@ export default function Courses() {
             height={900}
             loading="lazy"
             alt="An instructor on stage leading two students through a squat in the dance studio"
-            style={{ borderRadius: 24 }}
           />
           <div>
             <h2 id="dance-h">Dance &amp; Body Form</h2>
@@ -120,7 +113,7 @@ export default function Courses() {
         </div>
       </section>
 
-      <section className="section section-alt" id="cs" aria-labelledby="cs-h">
+      <section className="section" id="cs" aria-labelledby="cs-h">
         <div className="wrap grid-2">
           <div>
             <h2 id="cs-h">Computer Science</h2>
@@ -144,12 +137,11 @@ export default function Courses() {
             height={900}
             loading="lazy"
             alt="Students working on laptops around a wooden table in the computer room"
-            style={{ borderRadius: 24 }}
           />
         </div>
       </section>
 
-      <section className="section" id="cafe" aria-labelledby="cafe-h">
+      <section className="section section-alt" id="cafe" aria-labelledby="cafe-h">
         <div className="wrap grid-2">
           <img
             src="/assets/program-cafe.webp"
@@ -157,7 +149,6 @@ export default function Courses() {
             height={465}
             loading="lazy"
             alt="Coffee brewing in a pour-over filter beside a hand grinder and potted plants"
-            style={{ borderRadius: 24 }}
           />
           <div>
             <h2 id="cafe-h">Cafe &amp; More</h2>
@@ -177,7 +168,7 @@ export default function Courses() {
         </div>
       </section>
 
-      <section className="section section-alt" id="beauty" aria-labelledby="beauty-h">
+      <section className="section section-green" id="beauty" aria-labelledby="beauty-h">
         <div className="wrap grid-2">
           <div>
             <h2 id="beauty-h">Makeup &amp; Beauty</h2>
@@ -196,24 +187,11 @@ export default function Courses() {
             height={462}
             loading="lazy"
             alt="An open makeup kit with eyeshadow palettes, brushes, and lipsticks"
-            style={{ borderRadius: 24 }}
           />
         </div>
       </section>
 
-      <section className="section">
-        <div className="wrap">
-          <div className="cta-band">
-            <div>
-              <h2>Not sure which class fits?</h2>
-              <p>Tell us about your learner and we will recommend a starting point.</p>
-            </div>
-            <Link className="btn" to="/contact">
-              Ask us
-            </Link>
-          </div>
-        </div>
-      </section>
+      <BrandBand title="Not sure which class fits?" text="Tell us about your learner and we will recommend a starting point." to="/contact" cta="Ask us" />
     </Layout>
   );
 }

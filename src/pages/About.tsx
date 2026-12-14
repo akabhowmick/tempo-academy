@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom";
 import Layout from "@/components/Layout";
+import PageIntro from "@/components/PageIntro";
+import BrandBand from "@/components/BrandBand";
 import { useSeo } from "@/lib/useSeo";
 import routeMeta from "@/lib/route-meta.json";
 import { LEADERSHIP, INSTRUCTORS, firstName, initials, type Person } from "@/lib/team";
@@ -26,12 +28,9 @@ export default function About() {
 
   return (
     <Layout>
-      <div className="page-hero">
-        <div className="wrap">
-          <h1>About us</h1>
-          <p>Compassion meets expertise. We provide experiential education that fosters creativity, skill development, and personal growth in a respectful, inclusive, and inspiring environment.</p>
-        </div>
-      </div>
+      <PageIntro eyebrow="Who we are" title="About us" crumbs={[{ label: "About us" }]}>
+        Compassion meets expertise. We provide experiential education that fosters creativity, skill development, and personal growth in a respectful, inclusive, and inspiring environment.
+      </PageIntro>
 
       <section className="section">
         <div className="wrap prose">
@@ -52,7 +51,7 @@ export default function About() {
         </div>
       </section>
 
-      <section className="section" aria-labelledby="instructors-h">
+      <section className="section section-green" aria-labelledby="instructors-h">
         <div className="wrap">
           <div className="section-head">
             <h2 id="instructors-h">Instructors</h2>
@@ -64,17 +63,7 @@ export default function About() {
         </div>
       </section>
 
-      <section className="section">
-        <div className="wrap">
-          <div className="cta-band">
-            <div>
-              <h2>Come meet us</h2>
-              <p>Visits are by appointment. We would love to show you around.</p>
-            </div>
-            <Link className="btn" to="/contact">Book a visit</Link>
-          </div>
-        </div>
-      </section>
+      <BrandBand title="Come meet us" text="Visits are by appointment. We would love to show you around." to="/contact" cta="Book a visit" />
     </Layout>
   );
 }

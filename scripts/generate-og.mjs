@@ -3,7 +3,7 @@
 //
 // Layout and copy match the original image: title on two lines, tagline, "Bayside, Queens",
 // and the tree logo on the right. Colors are read from src/tokens.css, so this file has none:
-// warm-ivory background, deep-sage title and location, dark-gray tagline.
+// warm-ivory background, deep-sage title and location, ink tagline.
 // The logo comes from public/assets/icon-512.png (white background keyed out). It is left as is.
 import sharp from "sharp";
 import { readFileSync } from "node:fs";
@@ -20,7 +20,7 @@ const color = (name) => {
 };
 const BG = color("--color-warm-ivory");
 const TITLE = color("--color-deep-sage");
-const TEXT = color("--color-dark-gray");
+const TEXT = color("--color-ink");
 
 const W = 1200, H = 630;
 const LOGO = { x: 761, y: 156, w: 402 }; // same footprint as the previous image

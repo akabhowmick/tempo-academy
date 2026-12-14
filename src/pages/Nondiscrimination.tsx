@@ -1,4 +1,5 @@
 import Layout from "@/components/Layout";
+import PageIntro from "@/components/PageIntro";
 import { useSeo } from "@/lib/useSeo";
 import routeMeta from "@/lib/route-meta.json";
 
@@ -8,12 +9,9 @@ export default function Nondiscrimination() {
 
   return (
     <Layout>
-      <div className="page-hero">
-        <div className="wrap">
-          <h1>Nondiscrimination statement</h1>
-          <p>Effective date: October 10, 2026 | Last updated: October 12, 2026</p>
-        </div>
-      </div>
+      <PageIntro eyebrow="Policies" title="Nondiscrimination statement" crumbs={[{ label: "Nondiscrimination" }]}>
+        Effective date: October 10, 2026 | Last updated: October 12, 2026
+      </PageIntro>
       <section className="section">
         <div className="wrap prose">
           <p>At TEMPO Community Academy, LLC (&ldquo;TEMPO,&rdquo; &ldquo;we,&rdquo; &ldquo;our,&rdquo; or &ldquo;us&rdquo;), we believe every individual deserves to be treated with dignity, respect, and compassion.</p>

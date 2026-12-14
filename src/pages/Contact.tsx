@@ -1,6 +1,7 @@
 import { FormEvent, useState } from "react";
 import { Link } from "react-router-dom";
 import Layout from "@/components/Layout";
+import PageIntro from "@/components/PageIntro";
 import { useSeo } from "@/lib/useSeo";
 import routeMeta from "@/lib/route-meta.json";
 
@@ -50,12 +51,9 @@ export default function Contact() {
 
   return (
     <Layout>
-      <div className="page-hero">
-        <div className="wrap">
-          <h1>Contact us</h1>
-          <p>We meet by appointment only, no walk-ins. Call, email, or send the form and we will reply within one business day.</p>
-        </div>
-      </div>
+      <PageIntro eyebrow="Say hello" title="Contact us" crumbs={[{ label: "Contact" }]}>
+        We meet by appointment only, no walk-ins. Call, email, or send the form and we will reply within one business day.
+      </PageIntro>
 
       <section className="section">
         <div className="wrap grid-2">

@@ -1,5 +1,7 @@
 import { Link, useParams } from "react-router-dom";
 import Layout from "@/components/Layout";
+import PageIntro from "@/components/PageIntro";
+import BrandBand from "@/components/BrandBand";
 import { useSeo } from "@/lib/useSeo";
 import routeMeta from "@/lib/route-meta.json";
 import { GALLERY } from "@/lib/gallery";
@@ -18,13 +20,9 @@ export default function GalleryCategory() {
 
   return (
     <Layout>
-      <div className="page-hero">
-        <div className="wrap">
-          <p className="crumb"><Link to="/gallery">Gallery</Link></p>
-          <h1>{category.title}</h1>
-          <p>{category.photos.length} photos from our classes and community.</p>
-        </div>
-      </div>
+      <PageIntro eyebrow="Photo album" title={category.title} crumbs={[{ label: "Gallery", to: "/gallery" }, { label: category.title }]}>
+        {category.photos.length} photos from our classes and community.
+      </PageIntro>
 
       <section className="section">
         <div className="wrap">
@@ -41,17 +39,7 @@ export default function GalleryCategory() {
         </div>
       </section>
 
-      <section className="section">
-        <div className="wrap">
-          <div className="cta-band">
-            <div>
-              <h2>Want to see it in person?</h2>
-              <p>Book an appointment and visit the studio.</p>
-            </div>
-            <Link className="btn" to="/contact">Get in touch</Link>
-          </div>
-        </div>
-      </section>
+      <BrandBand title="Want to see it in person?" text="Book an appointment and visit the studio." to="/contact" cta="Get in touch" />
     </Layout>
   );
 }
