@@ -1,128 +1,198 @@
 # TEMPO brand reference
 
-Shared by **tempo-academy**, **tempo-aba** and **Tempo Core**. Palette D ("lighter sage"), approved by the client.
-The source of truth for values is `src/tokens.css`; this file explains how to use it. If the two disagree, fix this file.
+Shared by **tempo-academy** and **tempo-aba** ("TEMPO direction", chosen by the clients, based on the reference site
+`wjb127.mycafe24.com/tempo/`). Values live in `src/tokens.css`; this file explains how to use them. If the two disagree,
+fix this file.
 
 ## The surface rule
 
 | Role | Colors |
 |---|---|
-| Large surfaces (page, sections, cards, header, footer, announcement bar) | **soft-green** and **warm-ivory** |
-| Text, buttons, links, icons | **deep-sage** (and body gray for body text) |
+| Light surfaces: page, section backgrounds, cards, the subpage header and intro band | **page**, **warm-ivory**, **soft-green**. Sections alternate between them. |
+| The one dark surface: **hero**, **one brand band per page**, **footer** | **forest**. Nothing else is forest. |
+| Text | **ink** on light surfaces. White or ivory on forest. |
+| Buttons, links, accents, focus rings (on light surfaces) | **deep-sage** |
 | Decoration (borders, dividers, illustration fills) | **sage** |
 
-Deep-sage is never a large surface. No surface in the system is dark, which is why there are no inverted
-button styles and why the focus ring is the same everywhere.
+Deep-sage is never a large surface. Sage is never text, a link or a button fill. `npm run check:contrast` enforces both,
+and enforces that forest appears only on `.hero`, `.brand-band` and `.site-footer`.
 
-## The five tokens
+## The palette
 
-These hex values do not change. Palette changes happen only by remapping the aliases below.
+These hex values do not change. A palette change happens by editing `tokens.css` once and copying it to the other site.
 
 | Token | Hex | Allowed use |
 |---|---|---|
-| `--color-sage` | `#568B82` | Decoration only: borders, dividers, illustration fills. **Never text, never a link, never a button fill** (white on it is about 3.9:1). |
-| `--color-deep-sage` | `#3F6B63` | Headings, links, icons, button fills (with white text), focus rings, success status. |
-| `--color-soft-green` | `#DCE9DF` | Page and section background. The dominant surface. |
-| `--color-warm-ivory` | `#F5EDE0` | Cards, header, footer, announcement bar, form fields, the mobile call bar. |
-| `--color-dark-gray` | `#444444` | Body text. |
+| `--color-page` | `#FBF8F2` | Page background. Default section background. Subpage header (at 94%, see Header). |
+| `--color-ink` | `#26302D` | Body text and headings on light surfaces. |
+| `--color-warm-ivory` | `#F5EDE0` | Alternate sections, the subpage intro band, the announcement bar, the mobile menu panel, footer text. |
+| `--color-soft-green` | `#DCE9DF` | Alternate sections. |
+| `--color-forest` | `#23413B` | Dark anchor: hero tint base, brand band, footer. |
+| `--color-deep-sage` | `#3F6B63` | Button fills (white text), links, eyebrow labels, section numbers, icons, focus rings on light surfaces. |
+| `--color-sage` | `#568B82` | **Decoration only**: borders, dividers, illustration fills. White on it is about 3.9:1, so never behind text. |
 
-Neutrals and status colors that sit outside the five tokens:
+Neutrals and status that sit outside the palette:
 
 | Token | Hex | Use |
 |---|---|---|
-| `--color-white` | `#FFFFFF` | Text on filled buttons only. |
-| `--color-deep-sage-dark` | `#335750` | Hover for deep-sage buttons and links. Darker than deep-sage, never lighter. |
-| `--color-gray-muted` | `#5A5A5A` | Muted text. The lightest gray allowed on ivory or soft-green. |
-| `--color-error` | `#B3261E` | Errors. See below. |
+| `--color-white` | `#FFFFFF` | Text on filled buttons; text on forest. |
+| `--color-deep-sage-dark` | `#335750` | Hover for deep-sage fills and links. Darker than deep-sage, never lighter. |
+| `--color-gray-muted` | `#5A5A5A` | Secondary text. The lightest gray allowed on light surfaces. |
+| `--color-error` | `#B3261E` | Errors, always with a warning icon and message text. |
 
 ## Alias mapping
 
-Components use the aliases, never the base tokens directly. `npm run check:contrast` fails if any alias drifts from this table.
+Components use the aliases, never the palette tokens directly. `npm run check:contrast` fails if any alias drifts from this table.
 
 | Alias | Maps to | Notes |
 |---|---|---|
-| `--color-surface` | soft-green | Page and section background |
-| `--color-surface-alt` | soft-green | Same as `surface` in this palette. Kept so the alias set is identical across sites. |
-| `--color-card` | warm-ivory | Cards, header, footer, announcement bar, form fields |
-| `--color-text` | dark-gray | Body text |
+| `--color-text`, `--color-heading` | ink | |
 | `--color-text-muted` | gray-muted | Secondary text |
-| `--color-heading` | deep-sage | Headings, icons |
-| `--color-link` | deep-sage | Links |
-| `--color-link-hover` | deep-sage-dark | |
-| `--color-primary` | deep-sage | Button fill |
-| `--color-primary-hover` | deep-sage-dark | Button hover |
+| `--color-link`, `--color-accent`, `--color-primary`, `--color-focus`, `--color-input-border` | deep-sage | Accent = eyebrow labels, section numbers, icons |
+| `--color-success` | deep-sage | Pair with an icon or text, not color alone |
+| `--color-link-hover`, `--color-primary-hover` | deep-sage-dark | |
 | `--color-on-primary` | white | Text on a button fill |
-| `--color-focus` | deep-sage | Focus ring |
-| `--color-input-border` | deep-sage | Form field border |
-| `--color-success` | deep-sage | Success status |
+| `--color-surface` | page | Default section and page background |
+| `--color-surface-alt` | warm-ivory | Alternate section, intro band |
+| `--color-surface-green` | soft-green | Alternate section |
+| `--color-surface-dark` | forest | Hero, brand band, footer only |
+| `--color-card` | page | Cards on ivory and soft-green sections. On page-colored sections cards are ivory; `--card-bg` in `index.css` switches per section. |
+| `--color-on-dark` | white | Hero and band headings, header links over the hero |
+| `--color-on-dark-warm` | warm-ivory | Footer text, band text |
+| `--color-focus-on-dark` | warm-ivory | Focus ring on forest and over the hero |
+| `--color-edge-on-dark` | warm-ivory | 1px edge that keeps a deep-sage button visible on forest |
 | `--color-error` | `#B3261E` | Error status |
-| `--color-focus-on-dark` | warm-ivory | Exception only, see Focus |
-| `--color-on-dark`, `-soft`, `-heading` | white, soft-green, warm-ivory | Exception only: text on a deep-sage surface |
 
-Decoration helpers (`--color-divider`, `--color-divider-faint`, `--color-header-bg`, `--shadow*`) are built from sage,
-warm-ivory and deep-sage with `color-mix()`. They never carry text.
+Decoration helpers (`--color-hairline`, `--color-hairline-faint`, `--color-hairline-on-dark`, `--color-divider-sage`,
+`--color-header-bg`, `--shadow-*`) are built with `color-mix()` and never carry text.
 
-## Components
+## Fonts
 
-- **Announcement bar**: warm-ivory with deep-sage text, a labeled region (`aria-label`), full width, not dismissible.
-- **Header and footer**: warm-ivory. The footer has a 1px solid sage top border.
-- **Cards**: warm-ivory on the soft-green page.
-- **Primary button**: deep-sage fill, white text, hover `#335750`.
-- **Secondary button**: deep-sage 2px border and text on a warm-ivory fill.
-- **Links**: deep-sage. Links inside running text and in the footer are underlined at rest.
-- **Body text** `#444444`, **muted text** `#5A5A5A`.
+Self-hosted through npm (`@fontsource*`), imported in `src/main.tsx`. **No Google Fonts or any other CDN**: the CSP
+(`netlify.toml`) allows `font-src 'self'` only, and the check fails if a CDN reference appears in `index.html`,
+`netlify.toml` or the CSS. `vite.config.ts` sets `build.assetsInlineLimit: 0` so fonts are emitted as files, never `data:` URLs.
+
+| Use | Font |
+|---|---|
+| Headings | **Cormorant Garamond**, regular (400) weight. Italic for eyebrow labels. |
+| Korean headings (fallback) | **Gowun Batang** |
+| Body | **Pretendard Variable** (`dynamic-subset.css`, so browsers fetch only the glyph ranges a page uses) |
+
+Heading scale (desktop, scaling down on mobile with `clamp()`):
+
+| Element | Desktop | Mobile floor |
+|---|---|---|
+| Home hero `h1` | about 76px | 44px |
+| Subpage `h1` | about 64px | 40px |
+| Section `h2` | 44 to 48px | 32px |
+| Card `h3` | 26px | 22px |
+
+## Header
+
+- **Home**: transparent, absolutely positioned over the hero photo, **white** nav links, outlined contact button (white edge).
+- **Inner pages**: sticky, `--color-header-bg` (page at 94%) with an 8px backdrop blur, **ink** nav links at 15px, a 1px bottom
+  border at 16% ink, and an outlined contact button (deep-sage border and text).
+- **Mobile menu open**: the header and panel become solid **warm-ivory** with ink text, on every page including Home. Links are
+  divided by hairlines.
+
+## Page rhythm
+
+- Section backgrounds alternate **page, warm-ivory, soft-green**. Never two adjacent sections the same.
+- Section padding is about 80px on mobile and 144px on desktop (`clamp(5rem, 3rem + 7vw, 9rem)`).
+- Numbered section labels (`SectionLabel`: "01 Our approach") sit above section titles in small tracked text, deep-sage.
+- Subpages start with `PageIntro`: warm-ivory band, breadcrumb, a small italic Cormorant eyebrow in deep-sage, then the `h1`.
+- A page ends with at most one `BrandBand` (forest, white heading, ivory text, one button), then the footer.
+- Hairlines and dividers are 1px at low opacity (`--color-hairline*`). Cards and inputs have radius 0.
+
+## Buttons
+
+- **Primary**: deep-sage fill, white text, **radius 0**, hover `#335750`.
+- **Secondary**: 1px deep-sage border and text on a transparent fill; on hover it fills with deep-sage and text turns white.
+- On forest (hero, brand band) buttons get a 1px ivory edge so a deep-sage fill stays visible; the secondary button there is white-outlined.
+- Never a sage fill. Never a rounded button.
+
+## Footer
+
+- **Forest** with ivory text. Headings in the footer are `h2` (Cormorant, ivory).
+- **Every footer text color must be white at 82% opacity or brighter, with no extra `opacity` or dimming on labels.**
+  The check fails on any footer color under 4.5:1 against forest, on any `opacity` in a footer rule, and on any color dimmer
+  than white at 82% (`#D7DDDC`).
+
+## Hero overlay
+
+Text sits on a photo in the hero, so the overlay is part of the contract (`--overlay-hero` in `tokens.css`): a forest tint,
+top to bottom, at 82 / 74 / 76 / 86 / 92 percent. White text on forest at 74% over a pure-white pixel is 5.11:1, so body text
+(4.5:1) and large text (3:1) pass at every point of any photo. The check parses the stops, tests the worst-case white pixel, and
+samples the real hero photo (about 304,000 points, worst case 5.24:1). Tune the percentages, never the color or the minimum.
+
+The announcement (closure) bar renders inside the hero, directly under the header and above the hero text, on Home; on inner
+pages it is the first thing in `<main>`. Either way it is a labeled region (`aria-label="Schedule announcement"`), ivory with deep-sage text.
 
 ## Focus rules
 
-- Every focusable element gets a **2px solid deep-sage outline with a 2px offset**. One global `:focus-visible` rule; do not override it per component.
-- Because no surface is dark, there is no second focus color.
-- **If a deep-sage surface is ever added** (it should not be), use `--color-focus-on-dark` (warm-ivory) for the ring on that surface, and its on-dark text tokens. The contrast check currently fails if the stylesheet uses them, so adding one is a deliberate decision: update this file and the check together.
+- On light surfaces: **2px solid deep-sage outline, 2px offset**, one global `:focus-visible` rule.
+- On forest, and in the header while it is transparent over the hero: **2px ivory** (`--color-focus-on-dark`). The override is
+  scoped to `.hero`, `.brand-band`, `.site-footer` and `.site-header--hero:not(.is-open)`.
 - Never remove an outline without replacing it.
 
 ## Errors and success
 
-- **Error** is `#B3261E` (6.5:1 on white, 5.6:1 on ivory, 5.2:1 on soft-green). Color is never the only cue: an error is always a **warning icon (⚠) plus message text**, and the field gets `aria-invalid="true"`.
-- **Success** is an alias of deep-sage (`--color-success`). Pair it with an icon or text, not color alone.
+- **Error** is `#B3261E` (6.2:1 on page, 5.6:1 on ivory, 5.2:1 on soft-green). Color is never the only cue: an error is a
+  **warning icon (⚠) plus message text**, and the field gets `aria-invalid="true"`.
+- **Success** is an alias of deep-sage (`--color-success`). Pair it with an icon or text.
 
 ## Contrast rules
 
 - Normal text: **4.5:1** minimum. Large text and non-text UI (focus rings, input borders, button edges): **3:1**.
-- Sage is never text, a link or a button fill. Deep-sage on soft-green is 4.80:1, the tightest text pair, so do not use anything lighter than deep-sage for text on soft-green, and do not make muted text lighter than `#5A5A5A`.
-- No raw colors (`#hex`, `rgb()`, `hsl()`) outside `src/tokens.css`. Two files cannot read CSS variables and repeat hex values: `index.html` (`<meta name="theme-color">`, warm-ivory) and `public/site.webmanifest` (`theme_color` warm-ivory, `background_color` soft-green). The check keeps them in sync.
+- Deep-sage on soft-green is 4.80:1, the tightest text pair: do not use anything lighter than deep-sage for text there, and do not
+  make muted text lighter than `#5A5A5A`.
+- No raw colors (`#hex`, `rgb()`, `hsl()`) outside `src/tokens.css`. Two files cannot read CSS variables and repeat the page
+  color: `index.html` (`<meta name="theme-color">`) and `public/site.webmanifest` (`theme_color`, `background_color`). The check keeps them equal to `--color-surface`.
 
 Key ratios (WCAG 2.x):
 
 | Pair | Ratio |
 |---|---|
-| body `#444444` on soft-green / ivory | 7.78 / 8.38 |
-| muted `#5A5A5A` on soft-green / ivory | 5.51 / 5.94 |
-| deep-sage on soft-green / ivory | 4.80 / 5.17 |
+| ink on page / ivory / soft-green | 12.84 / 11.71 / 10.86 |
+| muted `#5A5A5A` on page / ivory / soft-green | 6.51 / 5.94 / 5.51 |
+| deep-sage on page / ivory / soft-green | 5.67 / 5.17 / 4.80 |
 | white on deep-sage (button) / on hover `#335750` | 6.01 / 8.02 |
-| error `#B3261E` on soft-green / ivory | 5.22 / 5.63 |
+| white / ivory on forest | 11.11 / 9.56 |
+| error `#B3261E` on page / ivory / soft-green | 6.17 / 5.63 / 5.22 |
 
-## Running the contrast check
+## Running the checks
 
 ```
 npm run check:contrast
 ```
 
-It exits non-zero on any failure. It checks:
+Exits non-zero on any failure. It checks:
 
-1. **The contract**: the five base hex values, every alias in the table above, and the marked site-specific block in `tokens.css`.
-2. **Listed pairs**: text and non-text pairs by role, on every surface.
-3. **A scan of `src/index.css`**: every rule that sets both `color` and a `background` is resolved and checked, so a new pairing cannot slip in unlisted.
-4. **Guard rails**: sage never used as text or a button fill; deep-sage never used as a surface (buttons and small badges excepted); no on-dark or inverted styles; the global focus ring is intact; no raw colors outside `tokens.css`; `theme-color` and the manifest match the tokens.
+1. **The contract**: the seven palette hex values, every alias above, the marked site-specific block, `#335750` and `#B3261E`.
+2. **Listed pairs** on page, ivory, soft-green and forest, plus button pairs.
+3. **A scan of `src/index.css`**: every rule that sets both `color` and a `background` is resolved and checked.
+4. **Footer**: every footer color against forest, no `opacity`, nothing dimmer than white at 82%.
+5. **Hero overlay**: the stops, a worst-case pixel, and the real photo.
+6. **Guard rails**: no sage text or button fill; forest only on hero, brand band and footer; deep-sage fills only on buttons;
+   buttons are square; global and on-dark focus rings intact; fonts imported and no CDN references; no raw colors outside
+   `tokens.css`; `theme-color` and the manifest match the tokens.
 
-Run it before every PR that touches colors. Add a pair to the script when you add a new text-on-surface combination.
+Also run before a PR that touches layout or color: `npm run build`, and axe on every route at 1280 and 390 wide (including the
+mobile menu open). The check script does not replace axe: axe cannot compute contrast for text over a photo, which is why the
+overlay check samples the photo itself.
 
 ## Keeping the sites in sync
 
-`src/tokens.css` must stay **identical across tempo-academy, tempo-aba and Tempo Core**. Copy it verbatim between repos and compare before merging:
+`src/tokens.css` must stay **identical across tempo-academy and tempo-aba** above the `SITE-SPECIFIC` marker. Copy it
+verbatim between repos and compare before merging:
 
 ```
 diff <(sed '/SITE-SPECIFIC:/,$d' src/tokens.css) <(sed '/SITE-SPECIFIC:/,$d' /path/to/other-site/src/tokens.css)
 ```
 
 No output means the shared part matches. Anything one site needs on its own goes in the **marked block at the bottom of the file**
-(between `SITE-SPECIFIC: <site>` and `END SITE-SPECIFIC`). That block may add tokens but must never redefine a base token or an alias.
-Changes to the shared part are made once, copied to the other two sites in the same week, and recorded here.
+(between `SITE-SPECIFIC: <site>` and `END SITE-SPECIFIC`). That block may add tokens but must never redefine a palette token or an alias.
+
+**tempo-aba status**: tempo-aba is a Tailwind project with no `tokens.css` yet. To adopt this direction it needs the file copied in,
+imported before its own CSS, the Tailwind theme pointed at these variables, the same three font packages and CSP change, and the
+check script ported. Until then the two sites share this file's definition of the brand, not its implementation.
