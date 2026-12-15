@@ -48,8 +48,8 @@ a:hover{color:var(--color-link-hover)}
 @media(max-width:767.98px){.header-row{padding-inline:1rem}}
 .brand{display:flex;align-items:center;gap:.4rem;min-height:var(--tap-min);text-decoration:none;font-family:var(--font-display);font-weight:400;line-height:1.1;letter-spacing:.01em;color:var(--color-heading);min-width:0;
   /* Fluid wordmark: as large as 1.3rem, shrinking with the header width so the full name plus the logo mark and the
-     Menu button always fit on one line (9.3rem = everything else in the row; 12.9em = the wordmark's width per em). */
-  font-size:clamp(.8rem,calc((100cqw - 9.3rem) / 12.9),1.3rem)}
+     Menu button always fit on one line (10rem = everything else in the row; 12.9em = the wordmark's width per em). */
+  font-size:clamp(.8rem,calc((100cqw - 10rem) / 12.9),1.3rem)}
 .brand:hover{color:var(--color-heading)}
 .brand span{white-space:nowrap}
 .brand img{flex:none;width:2.25rem;height:2.25rem}
