@@ -17,8 +17,9 @@ export default function Home() {
   return (
     <Layout hero>
       <section className="hero">
-        {/* The schedule announcement: first thing in the hero, directly under the transparent header. */}
-        <ClosureBanner />
+        {/* The schedule announcement: first thing in the hero, directly under the transparent header. Always shown here:
+            a closure notice while one is current, otherwise a standing link to /schedule. */}
+        <ClosureBanner alwaysShow />
         <div className="hero-inner">
           <div className="wrap">
             <p className="hero-kicker">Bayside, Queens</p>
