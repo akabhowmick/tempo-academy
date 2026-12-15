@@ -15,6 +15,7 @@
 //   5. Guard rails: sage is never text or a button fill; forest only on the hero, brand band and footer;
 //      deep-sage fills only on buttons; square buttons; self-hosted fonts; the focus ring; no raw colors
 //      outside tokens.css; theme-color and the manifest follow the tokens.
+import { createHash } from "node:crypto";
 import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -101,7 +102,7 @@ for (const [alias, base] of Object.entries(ALIASES)) {
 }
 if (resolve("--color-deep-sage-dark") !== "#335750") contract.push("--color-deep-sage-dark must stay #335750 (hover)");
 if (resolve("--color-error") !== "#B3261E") contract.push("--color-error must stay #B3261E");
-if (!/SITE-SPECIFIC: [\w-]+/.test(tokensCss) || !/END SITE-SPECIFIC/.test(tokensCss)) {
+if (!/SITE-SPECIFIC: [\w-]+/.test(tokensCss)) {
   contract.push("tokens.css lost its marked SITE-SPECIFIC block at the bottom (BRAND.md)");
 } else {
   const tail = tokensCss.slice(tokensCss.indexOf("SITE-SPECIFIC:"));
@@ -315,6 +316,8 @@ const pixelSummary = null;
 const w = Math.max(...results.map((r) => r.label.length));
 for (const r of results) console.log(`${r.ok ? "PASS" : "FAIL"}  ${r.r.toFixed(2).padStart(5)} (need ${r.need})  ${r.label.padEnd(w)}  ${r.bg ? `${r.fg} on ${r.bg}` : r.fg}`);
 if (pixelSummary) console.log(`${pixelProblems.length ? "FAIL" : "PASS"}  ${pixelSummary.worst.toFixed(2)} (need 4.5, 3 for large)  rendered pixels: ${pixelSummary.runs} text lines over photos on ${[...pixelSummary.routesWithImageText].join(", ")}, ${pixelSummary.pixels} pixels, 13 widths  worst: ${pixelSummary.worstWhere}`);
+const sharedPart = tokensCss.split(/\n\s*\/\* =+\s*\n\s*SITE-SPECIFIC/)[0];
+console.log(`\ntokens.css shared part (above the SITE-SPECIFIC marker) sha256: ${createHash("sha256").update(sharedPart).digest("hex").slice(0, 16)}  (must match tempo-aba)`);
 console.log(`\n${results.length} checks (${scanned} from scanning index.css, ${footerColors} footer colors, ${overlay.length} overlay stops).`);
 const sections = [["Contract failures (tokens.css drifted from BRAND.md)", contract], ["Footer failures", footerProblems], ["Hero overlay failures", overlayProblems], ["Text over photos, measured on rendered pixels", pixelProblems], ["Guard rail failures", guard]];
 let problems = 0;

@@ -207,16 +207,10 @@ Two commands, both fast and needing no browser: `npm run build` (type-check, bui
 
 ## Keeping the sites in sync
 
-`src/tokens.css` must stay **identical across tempo-academy and tempo-aba** above the `SITE-SPECIFIC` marker. Copy it
-verbatim between repos and compare before merging:
+`src/tokens.css` must stay **identical across tempo-academy and tempo-aba** (and every future TEMPO site, Tempo Core included) above the
+`SITE-SPECIFIC` marker. That shared part holds every color, hairline, shadow and the surface rules, and nothing else: no fonts, spacing or
+hero overlay, because those depend on each site's layout and photos. `npm run check:contrast` prints a fingerprint (sha256) of the
+shared part. It must be the same in every repo before merging; if it differs, copy the shared part over verbatim.
 
-```
-diff <(sed '/SITE-SPECIFIC:/,$d' src/tokens.css) <(sed '/SITE-SPECIFIC:/,$d' /path/to/other-site/src/tokens.css)
-```
-
-No output means the shared part matches. Anything one site needs on its own goes in the **marked block at the bottom of the file**
-(between `SITE-SPECIFIC: <site>` and `END SITE-SPECIFIC`). That block may add tokens but must never redefine a palette token or an alias.
-
-**tempo-aba status**: tempo-aba is a Tailwind project with no `tokens.css` yet. To adopt this direction it needs the file copied in,
-imported before its own CSS, the Tailwind theme pointed at these variables, the same three font packages and CSP change, and the
-check script ported. Until then the two sites share this file's definition of the brand, not its implementation.
+Anything one site needs on its own goes below the marker. That part may add tokens but must never redefine a palette token or an alias.
+A new site starts by copying the shared part of this file, then adding its own `SITE-SPECIFIC` section.
