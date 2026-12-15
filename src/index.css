@@ -21,7 +21,7 @@
 html{color-scheme:light;scroll-padding-top:calc(var(--header-height) + var(--space-2));scroll-padding-bottom:calc(var(--callbar-height) + var(--space-2))}
 body{margin:0;background:var(--color-surface);color:var(--color-text);font:400 1.125rem/1.7 var(--font-body);overflow-wrap:break-word}
 /* Long words (email addresses, "Nondiscrimination") must wrap rather than push the page sideways at large text sizes or with a wider fallback font. */
-h1,h2,h3{hyphens:auto}
+@media (max-width:600px){h1,h2,h3{hyphens:auto}}
 a,li,.btn,summary,label{overflow-wrap:anywhere}
 .grid-2>*,.grid-3>*,.footer-grid>*,.mission-row>*,.art-grid>*,.bio-grid>*,.steps>*,.price-row>*,.brand-band-inner>*,.notice-head>*{min-width:0}
 img{max-width:100%;height:auto;display:block}

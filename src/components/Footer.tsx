@@ -19,7 +19,7 @@ export default function Footer() {
               <li><a className="tap" href="https://www.google.com/maps/search/?api=1&query=214-22+42nd+Ave+Bayside+NY+11361">Get directions</a></li>
               <li>Korean: <a className="tap" href="tel:+19175829560">917-582-9560</a> (Inae)</li>
               <li>English &amp; Spanish: <a className="tap" href="tel:+19298108648">929-810-8648</a> (Cesia)</li>
-              <li><a className="tap" href="mailto:contacttempoacademy@gmail.com">contacttempoacademy@gmail.com</a><span className="footer-note">English, Korean &amp; Spanish</span></li>
+              <li><a className="tap" href="mailto:contacttempoacademy@gmail.com">contacttempoacademy<wbr />@gmail.com</a><span className="footer-note">English, Korean &amp; Spanish</span></li>
               <li><a className="tap" href="https://www.instagram.com/tempocommunity_academy1/">Instagram</a> <span aria-hidden="true">·</span> <a className="tap" href="https://www.tiktok.com/@tempo.community.a">TikTok</a></li>
             </ul>
           </div>
