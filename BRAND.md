@@ -152,7 +152,7 @@ pages it is the first thing in `<main>`. Either way it is a labeled region (`ari
 
 - On light surfaces: **2px solid deep-sage outline, 2px offset**, one global `:focus-visible` rule.
 - On forest, and in the header while it is transparent over the hero: **2px ivory** (`--color-focus-on-dark`). The override is
-  scoped to `.hero`, `.brand-band`, `.site-footer` and `.site-header--hero:not(.is-open)`.
+  scoped to `.hero`, `.brand-band`, `.site-footer` and `.site-header--clear:not(.is-open)`.
 - Never remove an outline without replacing it.
 
 ## Errors and success

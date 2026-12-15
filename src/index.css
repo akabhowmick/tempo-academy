@@ -190,6 +190,13 @@ a:hover{color:var(--color-link-hover)}
 .announcement .wrap{text-align:center}
 .announcement a{font-weight:600;text-underline-offset:.18em;white-space:nowrap}
 @media(max-width:560px){.announcement .wrap{text-align:left}}
+/* The banner sits inside the dark hero, whose focus ring is ivory; on this ivory bar the ring must be the dark one. */
+.announcement :focus-visible{outline-color:var(--color-focus);outline-offset:-3px}
+/* Standing schedule banner: the whole bar is one link (at least 44px tall). */
+.announcement--link{padding:0}
+.announcement-link{display:flex;align-items:center;min-height:var(--tap-min);padding:.7rem 0;color:inherit;text-decoration:none}
+.announcement-link .wrap{width:100%}
+.announcement-link:hover strong{text-decoration:underline;text-underline-offset:.18em}
 .person{background:var(--card-bg);border:1px solid var(--color-hairline);padding:1.8rem;display:flex;flex-direction:column}
 .person img,.person .initials{width:96px;height:96px;border-radius:50%;object-fit:cover;margin-bottom:1.2rem}
 .person .initials{display:grid;place-items:center;background:var(--color-surface-green);color:var(--color-text);font:400 2rem/1 var(--font-display)}
