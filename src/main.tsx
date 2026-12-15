@@ -5,6 +5,9 @@ import { routes } from "./routes";
 // page only downloads the pieces it uses (the site has no Hangul today, so no Korean chunk loads).
 import "@fontsource/cormorant-garamond/latin-400.css";
 import "@fontsource/cormorant-garamond/latin-400-italic.css";
+import "@fontsource/cormorant-garamond/latin-600.css";
+import "@fontsource/cormorant-garamond/latin-700.css";
+import "@fontsource/cormorant-garamond/latin-600-italic.css";
 import "@fontsource-variable/pretendard/dynamic-subset.css";
 import "@fontsource/gowun-batang/400.css";
 import "./index.css";
