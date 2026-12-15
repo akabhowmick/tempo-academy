@@ -22,7 +22,7 @@ export default function ClosureBanner({ alwaysShow = false }: { alwaysShow?: boo
             </>
           ) : (
             <>
-              <strong>Class schedule:</strong> weekly class times and upcoming events. <span className="announcement-cta">See the schedule</span>
+              <span className="announcement-cta">See the class schedule <span aria-hidden="true">&rarr;</span></span>
             </>
           )}
         </span>
