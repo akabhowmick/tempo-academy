@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { CLOSURES, current } from "@/lib/schedule";
+import { CLOSURES, current, useToday } from "@/lib/schedule";
 
 // The schedule announcement: closures marked `banner: true` in src/lib/schedule.ts.
 // Layout renders it as the first thing inside <main>, so on the home page it sits
@@ -8,7 +8,7 @@ import { CLOSURES, current } from "@/lib/schedule";
 // (a landmark), is not dismissible, and disappears by itself after the closure's
 // `end` date.
 export default function ClosureBanner() {
-  const closure = current(CLOSURES).find((c) => c.banner);
+  const closure = current(CLOSURES, useToday()).find((c) => c.banner);
   if (!closure) return null;
 
   return (

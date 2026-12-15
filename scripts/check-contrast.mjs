@@ -271,7 +271,7 @@ if (!btn || !/border-radius\s*:\s*0\b/.test(btn[2])) guard.push(".btn must have 
 if (/\.btn-light\b/.test(css)) guard.push("index.css has .btn-light (an inverted button style).");
 // Focus ring: 2px deep-sage with 2px offset everywhere; ivory ring on forest and over the hero photo.
 if (!/:focus-visible\s*\{[^}]*outline\s*:\s*2px solid var\(--color-focus\)[^}]*outline-offset\s*:\s*2px/.test(css)) guard.push("global :focus-visible must be a 2px --color-focus outline with a 2px offset.");
-for (const zone of [".hero :focus-visible", ".brand-band :focus-visible", ".site-footer :focus-visible", ".site-header--hero:not(.is-open) :focus-visible"]) {
+for (const zone of [".hero :focus-visible", ".brand-band :focus-visible", ".site-footer :focus-visible", ".site-header--clear:not(.is-open) :focus-visible"]) {
   if (!css.includes(zone)) guard.push(`dark zone "${zone}" needs the ivory focus ring (--color-focus-on-dark).`);
 }
 if (!/outline-color\s*:\s*var\(--color-focus-on-dark\)/.test(css)) guard.push("dark zones must set outline-color:var(--color-focus-on-dark).");

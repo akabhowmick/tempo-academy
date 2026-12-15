@@ -2,8 +2,6 @@ import { Link } from "react-router-dom";
 import Layout from "@/components/Layout";
 import PageIntro from "@/components/PageIntro";
 import BrandBand from "@/components/BrandBand";
-import { useSeo } from "@/lib/useSeo";
-import routeMeta from "@/lib/route-meta.json";
 import { LEADERSHIP, INSTRUCTORS, firstName, initials, type Person } from "@/lib/team";
 import { photo, SIZES } from "@/lib/img";
 
@@ -25,8 +23,6 @@ function PersonCard({ p }: { p: Person }) {
 }
 
 export default function About() {
-  useSeo({ path: "/about", ...routeMeta["/about"] });
-
   return (
     <Layout>
       <PageIntro title="About us">

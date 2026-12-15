@@ -1,12 +1,8 @@
 import Layout from "@/components/Layout";
 import PageIntro from "@/components/PageIntro";
-import { useSeo } from "@/lib/useSeo";
-import routeMeta from "@/lib/route-meta.json";
 
 // Adapted from TEMPO ABA's Nondiscrimination Statement (per the owners).
 export default function Nondiscrimination() {
-  useSeo({ path: "/nondiscrimination", ...routeMeta["/nondiscrimination"] });
-
   return (
     <Layout>
       <PageIntro title="Nondiscrimination statement">

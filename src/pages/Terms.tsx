@@ -1,13 +1,9 @@
 import Layout from "@/components/Layout";
 import PageIntro from "@/components/PageIntro";
-import { useSeo } from "@/lib/useSeo";
-import routeMeta from "@/lib/route-meta.json";
 
 // Adapted from TEMPO ABA's Terms of Use (per the owners), minus the
 // healthcare-specific sections.
 export default function Terms() {
-  useSeo({ path: "/terms", ...routeMeta["/terms"] });
-
   return (
     <Layout>
       <PageIntro title="Terms of use">

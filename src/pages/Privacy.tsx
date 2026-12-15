@@ -1,14 +1,10 @@
 import Layout from "@/components/Layout";
 import PageIntro from "@/components/PageIntro";
-import { useSeo } from "@/lib/useSeo";
-import routeMeta from "@/lib/route-meta.json";
 
 // Structure and wording follow TEMPO ABA's website privacy policy (per the
 // owners), adapted to this site: no health information, cookieless Plausible
 // instead of Google Analytics, and the services this site actually uses.
 export default function Privacy() {
-  useSeo({ path: "/privacy", ...routeMeta["/privacy"] });
-
   return (
     <Layout>
       <PageIntro title="Website privacy policy">

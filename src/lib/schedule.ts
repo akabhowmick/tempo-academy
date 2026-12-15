@@ -1,3 +1,5 @@
+import { useEffect, useState } from "react";
+
 // Weekly classes, events, and closures for the /schedule page. Class times
 // are the owners' regular schedule, checked against their October 2026
 // calendar. An empty events or closures list shows a "nothing posted" line.
@@ -26,16 +28,34 @@ export interface Notice {
   link?: { label: string; href: string }; // optional button, e.g. a sign-up form
 }
 
-/** Today's date in the visitor's time zone, as YYYY-MM-DD. */
+/** Today's date in the visitor's time zone, as YYYY-MM-DD. Client only: never call it while rendering (see useToday). */
 function today() {
   const d = new Date();
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 }
 
-/** Notices whose `end` date hasn't passed (notices without one always stay). */
-export function current(items: Notice[]) {
-  const t = today();
-  return items.filter((n) => !n.end || n.end >= t);
+/**
+ * The day the site was built (YYYY-MM-DD, New York time), baked in by vite.config.ts.
+ * Pages are prerendered at build time, so the HTML shows the notices that were current on this day.
+ */
+declare const __BUILD_DAY__: string;
+export const BUILD_DAY: string = __BUILD_DAY__;
+
+/**
+ * The day to show notices for. The first render (on the server, and on the client while it hydrates) uses the build day, so the
+ * hydrated page matches the prerendered HTML exactly; right after mount it switches to the visitor's real day. When the two are
+ * the same day (almost always) nothing changes on screen. If a notice has expired since the build, it disappears a moment after
+ * load instead of staying until the next deploy.
+ */
+export function useToday() {
+  const [day, setDay] = useState(BUILD_DAY);
+  useEffect(() => setDay(today()), []);
+  return day;
+}
+
+/** Notices whose `end` date hasn't passed on `day` (notices without one always stay). */
+export function current(items: Notice[], day: string) {
+  return items.filter((n) => !n.end || n.end >= day);
 }
 
 export const WEEKLY: ClassDay[] = [

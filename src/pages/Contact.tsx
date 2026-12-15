@@ -2,8 +2,6 @@ import { FormEvent, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import Layout from "@/components/Layout";
 import PageIntro from "@/components/PageIntro";
-import { useSeo } from "@/lib/useSeo";
-import routeMeta from "@/lib/route-meta.json";
 
 // Set at build time (see .env.example): FormSubmit's random-string endpoint
 // ID, or the inbox email address for the one-time activation submit. Until
@@ -18,7 +16,11 @@ type Field = "name" | "email" | "message";
 type FieldErrors = Partial<Record<Field, string>>;
 
 export default function Contact() {
-  useSeo({ path: "/contact", ...routeMeta["/contact"] });
+  // FormSubmit sends people back to this site's /thanks page. The origin is only known in the browser, so the server render and the
+  // first client render use the production origin (identical, so hydration matches) and the real one (a preview deploy, localhost)
+  // is filled in right after mount, long before anyone can submit.
+  const [origin, setOrigin] = useState("https://www.tempocommunityacademy.com");
+  useEffect(() => setOrigin(window.location.origin), []);
   const [errors, setErrors] = useState<FieldErrors>({});
   // Browsers do not match :focus on an <iframe> while focus is inside its (cross-origin) document, so CSS alone cannot draw a
   // focus ring around the map. The window loses focus when it moves into the frame; check the active element then.
@@ -158,7 +160,7 @@ export default function Contact() {
               {/* FormSubmit honeypot: real visitors never see or fill it, so a value means a bot. */}
               <label className="hp" htmlFor="_honey" aria-hidden="true" tabIndex={-1}>Leave this field empty</label>
               <input className="hp" type="text" id="_honey" name="_honey" tabIndex={-1} autoComplete="off" aria-hidden="true" />
-              <input type="hidden" name="_next" value={`${window.location.origin}/thanks`} />
+              <input type="hidden" name="_next" value={`${origin}/thanks`} />
               <input type="hidden" name="_captcha" value="false" />
               <input type="hidden" name="_template" value="table" />
               <input type="hidden" name="_subject" value="New inquiry from tempocommunityacademy.com" />

@@ -1,7 +1,8 @@
 import { Link } from "react-router-dom";
+import { useToday } from "@/lib/schedule";
 
 export default function Footer() {
-  const year = new Date().getFullYear();
+  const year = useToday().slice(0, 4);
   return (
     <footer className="site-footer">
       <div className="wrap">

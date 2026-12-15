@@ -2,13 +2,9 @@ import { Link } from "react-router-dom";
 import Layout from "@/components/Layout";
 import PageIntro from "@/components/PageIntro";
 import BrandBand from "@/components/BrandBand";
-import { useSeo } from "@/lib/useSeo";
-import routeMeta from "@/lib/route-meta.json";
 import { photo, SIZES } from "@/lib/img";
 
 export default function Courses() {
-  useSeo({ path: "/courses", ...routeMeta["/courses"] });
-
   return (
     <Layout>
       <PageIntro title="Courses">

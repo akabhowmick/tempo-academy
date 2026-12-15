@@ -1,11 +1,7 @@
 import { Link } from "react-router-dom";
 import Layout from "@/components/Layout";
-import { useSeo } from "@/lib/useSeo";
-import routeMeta from "@/lib/route-meta.json";
 
 export default function NotFound() {
-  useSeo({ path: "/404", ...routeMeta["/404"] });
-
   return (
     <Layout>
       <section className="section">
