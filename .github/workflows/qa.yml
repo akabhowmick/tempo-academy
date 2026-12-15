@@ -1,9 +1,9 @@
 name: QA
 
-# Runs the whole QA suite (npm run qa: layout, states, keyboard, axe, structure, site, new-tab) against the built site on every
-# pull request, once per browser engine. Each browser is its own job so one engine failing does not hide the others.
+# The full QA suite (layout, states, keyboard, axe, structure, site, new-tab), once per browser engine (Chromium and WebKit/Safari).
+# Manual only: open the Actions tab, pick "QA", press "Run workflow". It never runs on its own, so it costs nothing day to day.
+# Each browser is its own job so one engine failing does not hide the others.
 on:
-  pull_request:
   workflow_dispatch:
 
 concurrency:

@@ -237,6 +237,8 @@ input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:var(--colo
 /* Links that stand on their own (not inside a sentence) get a 44px touch target on touch-sized screens, 24px otherwise (WCAG 2.5.8). */
 .tap{display:inline-flex;align-items:center;min-height:1.5rem;min-width:1.5rem}
 @media(max-width:64em){.tap{min-height:var(--tap-min);min-width:var(--tap-min)}}
+/* Footer rows that hold a standalone link: a flex row at least as tall as the 44px link, so rows can never overlap each other. */
+@media(max-width:64em){.site-footer li:has(>.tap){display:flex;flex-wrap:wrap;align-items:center;column-gap:.35rem;min-height:var(--tap-min)}.site-footer li:has(>.tap) .footer-note{flex-basis:100%}}
 .footer-note{display:block;font-size:.88rem}
 .values{font-weight:600;line-height:1.7}
 .fineprint{margin-top:3rem;border-top:1px solid var(--color-hairline-on-dark);padding-top:1.4rem;font-size:.88rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4rem 1.5rem}
@@ -247,8 +249,9 @@ input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:var(--colo
 /* ---- Mobile call bar: light, with a hairline top edge ---- */
 .call-bar{display:none}
 @media(max-width:720px){
-  .call-bar{display:flex;flex-wrap:wrap;position:fixed;left:0;right:0;bottom:0;background:var(--color-surface);border-top:1px solid var(--color-hairline);padding:.7rem 1rem calc(.7rem + env(safe-area-inset-bottom));gap:.7rem;z-index:60}
-  .call-bar .btn{flex:1 1 9rem;min-height:48px;padding:.6rem 1rem}
+  .call-bar{display:flex;flex-wrap:nowrap;position:fixed;left:0;right:0;bottom:0;background:var(--color-surface);border-top:1px solid var(--color-hairline);padding:.5rem .75rem calc(.5rem + env(safe-area-inset-bottom));gap:.5rem;z-index:60}
+  /* One compact row at every phone width (about 62px, not 130px at 320px): the label may wrap inside its button, the bar never wraps. */
+  .call-bar .btn{flex:1 1 0;min-width:0;min-height:var(--tap-min);padding:.3rem .5rem;font-size:.875rem;line-height:1.15}
   body{padding-bottom:var(--callbar-height)}
 }
 /* Short viewports (landscape phones, 400% zoom): a sticky header plus a fixed bar would cover a third of the screen,
