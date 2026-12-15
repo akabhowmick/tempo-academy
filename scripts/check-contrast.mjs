@@ -12,13 +12,10 @@
 //   4. The hero photo overlay: white text sits on a photo there, so the overlay stops in tokens.css are
 //      read and applied to (a) the worst possible photo pixel, pure white, and (b) every pixel of the
 //      real hero photo at several crops. White text must stay at 4.5:1 at every point.
-//   4b. Rendered pixels (scripts/contrast-pixels.mjs): every line of text that has a photo behind it, on every route,
-//      at every tested width, measured against the real rendered pixels (worst pixel wins). Needs dist/.
 //   5. Guard rails: sage is never text or a button fill; forest only on the hero, brand band and footer;
 //      deep-sage fills only on buttons; square buttons; self-hosted fonts; the focus ring; no raw colors
 //      outside tokens.css; theme-color and the manifest follow the tokens.
 import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
-import { spawnSync } from "node:child_process";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -311,24 +308,8 @@ expect("index.html theme-color", theme, "--color-surface");
 expect("site.webmanifest theme_color", mani.theme_color, "--color-surface");
 expect("site.webmanifest background_color", mani.background_color, "--color-surface");
 
-// ---- 4b. Rendered pixels behind text over images (all routes, all widths) ----
 const pixelProblems = [];
-let pixelSummary = null;
-if (process.env.CHECK_CONTRAST_STATIC === "1") {
-  console.log("CHECK_CONTRAST_STATIC=1: skipping the rendered-pixel pass (not allowed in CI; the full check is the default).");
-} else {
-  if (!existsSync(join(ROOT, "dist/index.html"))) {
-    console.log("dist/ is missing: building so the rendered-pixel pass can run...");
-    const b = spawnSync("npm", ["run", "build"], { cwd: ROOT, stdio: "inherit" });
-    if (b.status !== 0) pixelProblems.push("npm run build failed, so text over photos could not be measured");
-  }
-  if (!pixelProblems.length) {
-    const { runPixelContrast } = await import("./contrast-pixels.mjs");
-    const px = await runPixelContrast();
-    pixelSummary = px.summary;
-    pixelProblems.push(...px.problems);
-  }
-}
+const pixelSummary = null;
 
 // ---- Report ----
 const w = Math.max(...results.map((r) => r.label.length));

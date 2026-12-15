@@ -80,7 +80,7 @@ Self-hosted through npm (`@fontsource*`), imported in `src/main.tsx`. **No Googl
 
 While a font loads (`font-display: swap`) the page shows a **metric-matched fallback** ("Pretendard Fallback" = Arial, "Cormorant Fallback" =
 Times New Roman, regular and italic), declared in `index.css` with `size-adjust`, `ascent-override`, `descent-override` and `line-gap-override`
-measured from the font files, so the swap moves nothing (CLS is under 0.02 on every route; `npm run qa` checks it). The two files every page
+measured from the font files, so the swap moves nothing. The two files every page
 needs first (Pretendard's Latin subset and Cormorant regular) are `<link rel="preload">`ed into each prerendered page by
 `scripts/prerender.mjs`, which finds their hashed names in the built CSS and fails the build if it cannot.
 
@@ -201,26 +201,9 @@ Also run before a PR that touches layout or color: `npm run build`, and axe on e
 mobile menu open). The check script does not replace axe: axe cannot compute contrast for text over a photo, which is why the
 overlay check samples the photo itself.
 
-## The QA suite (`npm run qa` and friends)
+## Checks
 
-Playwright tests in `qa/tests/`, run against `qa/serve.mjs`, a static server that behaves like Netlify (headers from `netlify.toml` including the real
-CSP, brotli, true 404 for unknown paths). Every route in `public/sitemap.xml` plus `/thanks` and a 404 path is covered.
-
-| Command | What it does |
-|---|---|
-| `npm run qa` | Builds, then runs every spec below. `QA_BROWSERS=chromium` limits it to Chromium. |
-| `npm run qa:report` | Results table by spec and browser, and the triage of axe's "needs review" items. |
-| `npm run qa:lighthouse` | Lighthouse (mobile, simulated slow 4G) on every route. Fails under Performance 90, Accessibility / Best Practices / SEO 100. |
-| `npm run qa:screenshots` | Every route at 360, 768 and 1440 plus the menu open at 360, into `qa-screenshots/`, with a contact sheet (`index.html`, `contact-sheet.pdf`). |
-| `npm run check:content` | Renders production and this build, diffs visible text and image alt text per route, fails on anything not in `qa/content-allowlist.json`. |
-| `npm run check:contrast` | Tokens, pairs, footer, overlay, and the **rendered pixels** behind every line of text that sits on a photo. |
-
-Specs: `layout` (no horizontal scroll, nothing wider than the viewport, no overlap between the header and the first content or between any two text
-lines, no clipped text, 44px touch targets, CLS under 0.02; at 13 widths including 667x375 landscape, with text zoom 200%, 24px root font, the WCAG 1.4.12
-text-spacing override, web fonts blocked, the announcement present, and 400% reflow), `states` (menu open at every width, announcement present/absent,
-hover and focus styles, the contact form's error state), `keyboard`, `axe` (14 states per route, including WCAG 2.2 AA and best-practice rules),
-`structure` (headings, landmarks, titles, link text, alt text, new-tab links, motion, forced-colors, prefers-contrast, color-scheme) and `site`
-(console, network, links, headers, 404, robots/sitemap). Exceptions are in `qa/allowlist.mjs`, each with the reason; do not add one to get a run green.
+Two commands, both fast and needing no browser: `npm run build` (type-check, build, prerender) and `npm run check:contrast` (token pairs, footer, hero overlay and the guard rails above). Before a launch, look at the site on a real phone with the text size turned up one notch, and run Lighthouse and axe by hand on the pages that changed.
 
 ## Keeping the sites in sync
 

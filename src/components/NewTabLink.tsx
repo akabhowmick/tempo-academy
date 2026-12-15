@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 //  - rel="noopener noreferrer"
 //  - a decorative icon (aria-hidden) so sighted users can tell
 //  - visually hidden text "(opens in a new tab)" so assistive tech and WCAG G201 are covered
-// Use this component for any new-tab link instead of writing target="_blank" by hand (qa/tests/structure.spec.mjs enforces it).
+// Use this component for any new-tab link instead of writing target="_blank" by hand.
 export default function NewTabLink({ href, className, children }: { href: string; className?: string; children: ReactNode }) {
   return (
     <a className={className} href={href} target="_blank" rel="noopener noreferrer">
