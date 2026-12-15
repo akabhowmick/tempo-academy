@@ -37,6 +37,10 @@ jobs:
         run: npx playwright install --with-deps ${{ matrix.browser }}
       - name: Type-check and build
         run: npm run build
+      # A handful of representative tests first, with a short timeout, so a broken engine fails in about a minute with a readable
+      # error instead of burning the job's hour (the list reporter only prints error details when the whole run ends).
+      - name: Smoke test (fails fast with details)
+        run: npx playwright test qa/tests/axe.spec.mjs -g "axe / (desktop-1280|phone-390|menu-open-390)$" --timeout=60000 --max-failures=3 --reporter=list
       - name: Run the QA suite
         run: npx playwright test
       - name: Contrast check (tokens, pairs, footer, overlay, rendered pixels)
