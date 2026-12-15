@@ -19,7 +19,7 @@
 *,*::before,*::after{box-sizing:border-box}
 /* Anchored links and keyboard focus must never land behind the sticky header or the fixed call bar (WCAG 2.4.11). */
 html{color-scheme:light;scroll-padding-top:calc(var(--header-height) + var(--space-2));scroll-padding-bottom:calc(var(--callbar-height) + var(--space-2))}
-body{margin:0;background:var(--color-surface);color:var(--color-text);font:400 1.0625rem/1.7 var(--font-body);overflow-wrap:break-word}
+body{margin:0;background:var(--color-surface);color:var(--color-text);font:400 1.125rem/1.7 var(--font-body);overflow-wrap:break-word}
 /* Long words (email addresses, "Nondiscrimination") must wrap rather than push the page sideways at large text sizes or with a wider fallback font. */
 h1,h2,h3{hyphens:auto}
 a,li,.btn,summary,label{overflow-wrap:anywhere}
@@ -58,12 +58,12 @@ a:hover{color:var(--color-link-hover)}
    default font): the wordmark may wrap rather than overflow. Header height is measured, so nothing is overlapped. */
 @container site-header (max-width:19.5rem){.brand span{white-space:normal}}
 .site-nav{margin-left:auto;display:flex;gap:1.5rem;align-items:center}
-.site-nav a{text-decoration:none;font-size:.9375rem;color:var(--color-text);padding:.4rem 0;min-height:var(--tap-min);display:inline-flex;align-items:center}
+.site-nav a{text-decoration:none;font-size:1rem;color:var(--color-text);padding:.4rem 0;min-height:var(--tap-min);display:inline-flex;align-items:center}
 .site-nav a:hover{color:var(--color-link)}
 .site-nav a[aria-current="page"]{color:var(--color-link);box-shadow:inset 0 -1px 0 var(--color-link)}
 .site-nav .nav-cta{border:1px solid var(--color-primary);color:var(--color-link);padding:0 1.25rem;min-height:var(--tap-min);font-weight:500;letter-spacing:.02em}
 .site-nav .nav-cta:hover{background:var(--color-primary);color:var(--color-on-primary)}
-.nav-toggle{display:none;flex:none;margin-left:auto;background:transparent;color:var(--color-link);border:1px solid var(--color-primary);border-radius:0;padding:0 .75rem;font:500 .875rem var(--font-body);letter-spacing:.02em;min-height:var(--tap-min);cursor:pointer}
+.nav-toggle{display:none;flex:none;margin-left:auto;background:transparent;color:var(--color-link);border:1px solid var(--color-primary);border-radius:0;padding:0 .75rem;font:500 1rem var(--font-body);letter-spacing:.02em;min-height:var(--tap-min);cursor:pointer}
 .nav-toggle:hover{background:var(--color-primary);color:var(--color-on-primary)}
 .site-header.is-open{background:var(--color-warm-ivory)}
 /* Over the hero photo (home page, menu closed): transparent, white links, outlined contact button. */
@@ -82,12 +82,12 @@ a:hover{color:var(--color-link-hover)}
   .nav-toggle{display:inline-flex;align-items:center}
   .site-nav{position:absolute;top:100%;max-height:calc(100svh - var(--header-height));overflow-y:auto;overscroll-behavior:contain;left:0;right:0;background:var(--color-warm-ivory);border-top:1px solid var(--color-hairline);box-shadow:var(--shadow-menu);flex-direction:column;align-items:stretch;padding:1rem 20px 1.6rem;gap:0;display:none}
   .site-nav.open{display:flex}
-  .site-nav a{min-height:3.25rem;font-size:1.0625rem;border-bottom:1px solid var(--color-hairline)}
+  .site-nav a{min-height:3.25rem;font-size:1.125rem;border-bottom:1px solid var(--color-hairline)}
   .site-nav .nav-cta{justify-content:center;margin-top:1.2rem;border-bottom:1px solid var(--color-primary)}
 }
 
 /* ---- Buttons: square, deep-sage fill with white text; secondary is a 1px deep-sage outline ---- */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;background:var(--color-primary);color:var(--color-on-primary);text-decoration:none;font:500 .9375rem/1.2 var(--font-body);letter-spacing:.03em;border-radius:0;padding:.8rem 1.75rem;min-height:48px;border:1px solid var(--color-primary);cursor:pointer;text-align:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;background:var(--color-primary);color:var(--color-on-primary);text-decoration:none;font:500 1rem/1.2 var(--font-body);letter-spacing:.03em;border-radius:0;padding:.8rem 1.75rem;min-height:48px;border:1px solid var(--color-primary);cursor:pointer;text-align:center}
 .btn:hover{background:var(--color-primary-hover);border-color:var(--color-primary-hover);color:var(--color-on-primary)}
 .btn-ghost{background:transparent;border-color:var(--color-primary);color:var(--color-link)}
 .btn-ghost:hover{background:var(--color-primary);border-color:var(--color-primary);color:var(--color-on-primary)}
@@ -104,11 +104,11 @@ a:hover{color:var(--color-link-hover)}
 .hero::before{content:"";position:absolute;inset:0;background:var(--overlay-hero);z-index:-1}
 .hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;z-index:-2}
 .hero-inner{margin-top:auto;padding-block:var(--hero-gap) var(--space-5)}
-.hero-kicker{font:500 .8125rem/1.4 var(--font-body);letter-spacing:.28em;text-transform:uppercase;color:var(--color-on-dark);margin:0 0 1.25rem}
+.hero-kicker{font:500 .875rem/1.4 var(--font-body);letter-spacing:.28em;text-transform:uppercase;color:var(--color-on-dark);margin:0 0 1.25rem}
 .hero h1{color:var(--color-on-dark);font-size:clamp(2.75rem,6vw,4.75rem);line-height:1.1;max-width:15ch;margin:0 0 1.5rem}
 .hero .lede{max-width:36rem;font-size:1.125rem;color:var(--color-on-dark)}
 .hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin:2rem 0 1.4rem}
-.hero-note{color:var(--color-on-dark);font-size:.9375rem;margin:0}
+.hero-note{color:var(--color-on-dark);font-size:1rem;margin:0}
 @media(max-width:560px){.hero-inner{padding-bottom:var(--space-4)}.hero-actions .btn{flex:1 1 100%}}
 
 /* ---- Sections: page / warm-ivory / soft-green, with generous padding (80px phone, 144px desktop) ---- */
@@ -117,7 +117,7 @@ a:hover{color:var(--color-link-hover)}
 .section-green{background:var(--color-surface-green);--card-bg:var(--color-surface)}
 .section-head{max-width:44rem;margin-bottom:3rem}
 .section-head p{color:var(--color-text-muted)}
-.section-label{display:flex;align-items:center;gap:1rem;max-width:22rem;margin:0 0 1.5rem;font:600 .8125rem/1 var(--font-body);letter-spacing:.2em;text-transform:uppercase;color:var(--color-accent)}
+.section-label{display:flex;align-items:center;gap:1rem;max-width:22rem;margin:0 0 1.5rem;font:600 .875rem/1 var(--font-body);letter-spacing:.2em;text-transform:uppercase;color:var(--color-accent)}
 .section-label::after{content:"";flex:1;height:1px;background:var(--color-hairline)}
 .section-num{letter-spacing:.14em}
 .mission-row{display:grid;grid-template-columns:minmax(0,44rem) minmax(0,22rem);justify-content:space-between;align-items:center;gap:3rem;margin-bottom:3.5rem}
@@ -136,7 +136,7 @@ a:hover{color:var(--color-link-hover)}
    the grid is one column and items follow source order: photo, text, T-shirt photo. */
 .art-grid{grid-template-areas:"photo text" "extra text"}
 .art-photo{grid-area:photo}.art-text{grid-area:text;align-self:center}.art-extra{grid-area:extra;margin:0}
-.art-extra figcaption{margin-top:.6rem;color:var(--color-text-muted);font-size:.92rem}
+.art-extra figcaption{margin-top:.6rem;color:var(--color-text-muted);font-size:1rem}
 @media(max-width:640px){.art-grid{grid-template-areas:none}.art-photo,.art-text,.art-extra{grid-area:auto}}
 .card{background:var(--card-bg);border:1px solid var(--color-hairline);overflow:hidden;display:flex;flex-direction:column}
 .card img{aspect-ratio:4/3;object-fit:cover;width:100%}
@@ -170,7 +170,7 @@ a:hover{color:var(--color-link-hover)}
 .price-row>:first-child{flex:1 1 12rem}
 .price-row:last-child{border-bottom:0}
 .price-row .amt{font-weight:600;color:var(--color-heading)}
-.price-note{color:var(--color-text-muted);font-size:.95rem}
+.price-note{color:var(--color-text-muted);font-size:1rem}
 .notice-head{display:flex;align-items:center;gap:1.1rem;margin-bottom:1.4rem}
 .notice-head h2{margin:0}
 .notice-art{flex:none;width:150px;height:auto}
@@ -183,7 +183,7 @@ a:hover{color:var(--color-link-hover)}
 .notice-list h3{font-size:1.375rem;margin:.2rem 0 .3rem}
 .notice-list p{margin:0;color:var(--color-text-muted)}
 .notice-list .notice-link{margin-top:1rem}
-.notice-list .notice-date{font-weight:600;color:var(--color-accent);font-size:.8125rem;letter-spacing:.12em;text-transform:uppercase}
+.notice-list .notice-date{font-weight:600;color:var(--color-accent);font-size:.875rem;letter-spacing:.12em;text-transform:uppercase}
 /* Announcement bar: warm-ivory with deep-sage text, full width, a labeled region, never dismissible. The whole bar is one
    link to /schedule. On inner pages it is the first thing in <main> (closures only); on the home page it is the first thing
    in the hero and is always there. */
@@ -198,9 +198,9 @@ a:hover{color:var(--color-link-hover)}
 .person{background:var(--card-bg);border:1px solid var(--color-hairline);padding:1.8rem;display:flex;flex-direction:column}
 .person img,.person .initials{width:96px;height:96px;border-radius:50%;object-fit:cover;margin-bottom:1.2rem}
 .person .initials{display:grid;place-items:center;background:var(--color-surface-green);color:var(--color-text);font:400 2rem/1 var(--font-display)}
-.person .role{color:var(--color-accent);font-weight:600;font-size:.8125rem;letter-spacing:.1em;text-transform:uppercase;margin:0 0 .7rem}
-.person p{color:var(--color-text-muted);font-size:.97rem;margin:0}
-.person .creds{font-size:.88rem;font-weight:500;margin:-.3rem 0 .3rem}
+.person .role{color:var(--color-accent);font-weight:600;font-size:.875rem;letter-spacing:.1em;text-transform:uppercase;margin:0 0 .7rem}
+.person p{color:var(--color-text-muted);font-size:1rem;margin:0}
+.person .creds{font-size:.9375rem;font-weight:500;margin:-.3rem 0 .3rem}
 .person .card-link{margin-top:auto;padding-top:1rem}
 .bio-grid{display:grid;grid-template-columns:260px 1fr;gap:3.5rem;align-items:start}
 .bio-photo{border:1px solid var(--color-hairline);width:100%}
@@ -211,7 +211,7 @@ a:hover{color:var(--color-link-hover)}
 @media(max-width:720px){.gallery-grid{grid-template-columns:repeat(2,1fr);gap:1rem}}
 .gallery-grid figure{margin:0;overflow:hidden;border:1px solid var(--color-hairline);background:var(--card-bg)}
 .gallery-grid img{aspect-ratio:1/1;object-fit:cover;width:100%}
-.gallery-grid figcaption{padding:.8rem 1rem;font-size:.92rem;color:var(--color-text-muted)}
+.gallery-grid figcaption{padding:.8rem 1rem;font-size:1rem;color:var(--color-text-muted)}
 .gallery-grid figure:focus{outline:none}
 .gallery-link{display:block;text-decoration:none;color:inherit}
 .gallery-link figure{transition:transform .2s ease,box-shadow .2s ease}
@@ -225,13 +225,13 @@ input,select,textarea{width:100%;padding:.8rem 1rem;border:1px solid var(--color
 textarea{min-height:140px;resize:vertical}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--color-focus);outline-offset:2px;border-color:var(--color-focus)}
 input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:var(--color-error)}
-.field-error{color:var(--color-error);font-weight:600;font-size:.92rem;margin:.4rem 0 0}
+.field-error{color:var(--color-error);font-weight:600;font-size:1rem;margin:.4rem 0 0}
 /* Error is not signalled by color alone: icon + the message text itself. */
 .field-error::before{content:"\26A0\FE0E\00a0";content:"\26A0\FE0E\00a0" / ""}
 .hp{position:absolute;left:-5000px;width:1px;height:1px;overflow:hidden}
 
 /* ---- Footer: forest with ivory text. Every footer color is the same ivory (no dimming, no opacity). ---- */
-.site-footer{background:var(--color-surface-dark);color:var(--color-on-dark-warm);border-top:1px solid var(--color-hairline-on-dark);padding:clamp(4rem,2rem + 5vw,6rem) 0 1.8rem;font-size:.95rem;line-height:1.6}
+.site-footer{background:var(--color-surface-dark);color:var(--color-on-dark-warm);border-top:1px solid var(--color-hairline-on-dark);padding:clamp(4rem,2rem + 5vw,6rem) 0 1.8rem;font-size:1rem;line-height:1.6}
 .footer-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:2.5rem}
 .site-footer h2{font-size:1.5rem;color:var(--color-on-dark-warm);margin:0 0 .8rem}
 /* Underlined at rest: several footer links sit inside lines of text, and color alone must not be the only cue. */
@@ -246,9 +246,9 @@ input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:var(--colo
 @media(max-width:64em){.tap{min-height:var(--tap-min);min-width:var(--tap-min)}}
 /* Footer rows that hold a standalone link: a flex row at least as tall as the 44px link, so rows can never overlap each other. */
 @media(max-width:64em){.site-footer li:has(>.tap){display:flex;flex-wrap:wrap;align-items:center;column-gap:.35rem;min-height:var(--tap-min)}.site-footer li:has(>.tap) .footer-note{flex-basis:100%}}
-.footer-note{display:block;font-size:.88rem}
+.footer-note{display:block;font-size:.9375rem}
 .values{font-weight:600;line-height:1.7}
-.fineprint{margin-top:3rem;border-top:1px solid var(--color-hairline-on-dark);padding-top:1.4rem;font-size:.88rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4rem 1.5rem}
+.fineprint{margin-top:3rem;border-top:1px solid var(--color-hairline-on-dark);padding-top:1.4rem;font-size:.9375rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4rem 1.5rem}
 .fineprint p{margin:0}
 @media(max-width:860px){.footer-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.footer-grid{grid-template-columns:1fr}}
@@ -273,7 +273,7 @@ input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:var(--colo
 
 /* ---- Inner-page intro band: ivory, breadcrumb, italic eyebrow, H1 ---- */
 .page-intro{background:var(--color-surface-alt);border-bottom:1px solid var(--color-hairline);padding-block:clamp(3.5rem,2rem + 5vw,6.5rem)}
-.crumbs ol{display:flex;flex-wrap:wrap;align-items:center;gap:0 .6rem;list-style:none;margin:calc(var(--space-2) * -.75) 0 calc(clamp(1.8rem,3vw,2.8rem) - var(--space-2) * .75);padding:0;font-size:.875rem}
+.crumbs ol{display:flex;flex-wrap:wrap;align-items:center;gap:0 .6rem;list-style:none;margin:calc(var(--space-2) * -.75) 0 calc(clamp(1.8rem,3vw,2.8rem) - var(--space-2) * .75);padding:0;font-size:.9375rem}
 .crumbs a{display:inline-flex;align-items:center;min-height:var(--tap-min);min-width:var(--tap-min)}
 .crumbs li{color:var(--color-text-muted)}
 .crumbs li+li::before{content:"/";margin-right:.6rem}
