@@ -3,6 +3,13 @@ import ReactDOM from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import App from "./App";
 import ErrorBoundary from "./components/ErrorBoundary";
+// Fonts are self-hosted from npm (no Google CDN): Cormorant Garamond for headings, Pretendard Variable
+// for body text, Gowun Batang as the Korean fallback for headings. Chunked by unicode-range, so a
+// page only downloads the pieces it uses (the site has no Hangul today, so no Korean chunk loads).
+import "@fontsource/cormorant-garamond/latin-400.css";
+import "@fontsource/cormorant-garamond/latin-400-italic.css";
+import "@fontsource-variable/pretendard/dynamic-subset.css";
+import "@fontsource/gowun-batang/400.css";
 import "./index.css";
 
 ReactDOM.createRoot(document.getElementById("root")!).render(

@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import Layout from "@/components/Layout";
+import PageIntro from "@/components/PageIntro";
+import BrandBand from "@/components/BrandBand";
 import { useSeo } from "@/lib/useSeo";
 import routeMeta from "@/lib/route-meta.json";
 
@@ -277,15 +279,12 @@ export default function Faq() {
 
   return (
     <Layout>
-      <div className="page-hero">
-        <div className="wrap">
-          <h1>Frequently asked questions</h1>
-          <p>Everything families usually ask about our classes, enrollment, scheduling, and approach.</p>
-        </div>
-      </div>
+      <PageIntro title="Frequently asked questions">
+        Everything families usually ask about our classes, enrollment, scheduling, and approach.
+      </PageIntro>
 
       {SECTIONS.map((s, i) => (
-        <section className={`section${i % 2 ? " section-alt" : ""}`} key={s.id} aria-labelledby={`faq-${s.id}`}>
+        <section className={`section${["", " section-alt", " section-green"][i % 3]}`} key={s.id} aria-labelledby={`faq-${s.id}`}>
           <div className="wrap">
             <div className="section-head">
               <h2 id={`faq-${s.id}`}>{s.title}</h2>
@@ -302,17 +301,7 @@ export default function Faq() {
         </section>
       ))}
 
-      <section className="section">
-        <div className="wrap">
-          <div className="cta-band">
-            <div>
-              <h2>Still have questions?</h2>
-              <p>Contact us to learn more about current programs, availability, and registration.</p>
-            </div>
-            <Link className="btn btn-light" to="/contact">Get in touch</Link>
-          </div>
-        </div>
-      </section>
+      <BrandBand title="Still have questions?" text="Contact us to learn more about current programs, availability, and registration." to="/contact" cta="Get in touch" />
     </Layout>
   );
 }

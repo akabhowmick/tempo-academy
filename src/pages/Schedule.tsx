@@ -1,6 +1,9 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import Layout from "@/components/Layout";
+import PageIntro from "@/components/PageIntro";
+import NewTabLink from "@/components/NewTabLink";
+import BrandBand from "@/components/BrandBand";
 import { useSeo } from "@/lib/useSeo";
 import routeMeta from "@/lib/route-meta.json";
 import { MegaphoneArt, ClosedSignArt } from "@/components/NoticeArt";
@@ -22,7 +25,7 @@ function NoticeList({ items, empty }: { items: Notice[]; empty: ReactNode }) {
           {n.details && <p>{n.details}</p>}
           {n.link && (
             <p className="notice-link">
-              <a className="btn" href={n.link.href} target="_blank" rel="noopener noreferrer">{n.link.label}</a>
+              <NewTabLink className="btn" href={n.link.href}>{n.link.label}</NewTabLink>
             </p>
           )}
         </li>
@@ -36,14 +39,11 @@ export default function Schedule() {
 
   return (
     <Layout>
-      <div className="page-hero">
-        <div className="wrap">
-          <h1>Schedule</h1>
-          <p>Our upcoming events, closures, and regular weekly classes. Classes are by registration, so please <Link to="/contact">contact us</Link> to sign up or check availability.</p>
-        </div>
-      </div>
+      <PageIntro title="Schedule">
+        Our upcoming events, closures, and regular weekly classes. Classes are by registration, so please <Link to="/contact">contact us</Link> to sign up or check availability.
+      </PageIntro>
 
-      <section className="section section-alt">
+      <section className="section section-green">
         <div className="wrap grid-2">
           <div>
             <div className="notice-head">
@@ -89,17 +89,7 @@ export default function Schedule() {
         </div>
       </section>
 
-      <section className="section">
-        <div className="wrap">
-          <div className="cta-band">
-            <div>
-              <h2>Want to join a class?</h2>
-              <p>Get in touch and we&apos;ll find the right class and time.</p>
-            </div>
-            <Link className="btn btn-light" to="/contact">Contact us</Link>
-          </div>
-        </div>
-      </section>
+      <BrandBand title="Want to join a class?" text="Get in touch and we&apos;ll find the right class and time." to="/contact" cta="Contact us" />
     </Layout>
   );
 }

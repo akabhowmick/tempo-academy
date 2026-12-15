@@ -1,6 +1,7 @@
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import Layout from "@/components/Layout";
+import PageIntro from "@/components/PageIntro";
 import { useSeo } from "@/lib/useSeo";
 import routeMeta from "@/lib/route-meta.json";
 
@@ -19,6 +20,19 @@ type FieldErrors = Partial<Record<Field, string>>;
 export default function Contact() {
   useSeo({ path: "/contact", ...routeMeta["/contact"] });
   const [errors, setErrors] = useState<FieldErrors>({});
+  // Browsers do not match :focus on an <iframe> while focus is inside its (cross-origin) document, so CSS alone cannot draw a
+  // focus ring around the map. The window loses focus when it moves into the frame; check the active element then.
+  const [mapFocused, setMapFocused] = useState(false);
+  useEffect(() => {
+    const check = () => setMapFocused(document.activeElement?.tagName === "IFRAME");
+    const onBlur = () => window.setTimeout(check, 0);
+    window.addEventListener("blur", onBlur);
+    window.addEventListener("focus", check);
+    return () => {
+      window.removeEventListener("blur", onBlur);
+      window.removeEventListener("focus", check);
+    };
+  }, []);
 
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
     const form = e.currentTarget;
@@ -50,39 +64,38 @@ export default function Contact() {
 
   return (
     <Layout>
-      <div className="page-hero">
-        <div className="wrap">
-          <h1>Contact us</h1>
-          <p>We meet by appointment only, no walk-ins. Call, email, or send the form and we will reply within one business day.</p>
-        </div>
-      </div>
+      <PageIntro title="Contact us">
+        We meet by appointment only, no walk-ins. Call, email, or send the form and we will reply within one business day.
+      </PageIntro>
 
       <section className="section">
         <div className="wrap grid-2">
           <div>
             <h2>Reach us directly</h2>
             <ul style={{ listStyle: "none", padding: 0, margin: "0 0 1.4rem", display: "grid", gap: ".6rem" }}>
-              <li><strong>Email:</strong> <a href="mailto:contacttempoacademy@gmail.com">contacttempoacademy@gmail.com</a></li>
-              <li><strong>Korean:</strong> <a href="tel:+19175829560">917-582-9560</a> (Inae)</li>
-              <li><strong>English &amp; Spanish:</strong> <a href="tel:+19298108648">929-810-8648</a> (Cesia)</li>
-              <li><strong>Follow us:</strong> <a href="https://www.instagram.com/tempocommunity_academy1/">Instagram</a> and <a href="https://www.tiktok.com/@tempo.community.a">TikTok</a></li>
-              <li><strong>Address:</strong> 214-22 42nd Ave, Bayside, NY 11361 (<a href="https://www.google.com/maps/search/?api=1&query=214-22+42nd+Ave+Bayside+NY+11361">get directions</a>)</li>
+              <li><strong>Email:</strong> <a className="tap" href="mailto:contacttempoacademy@gmail.com">contacttempoacademy@gmail.com</a></li>
+              <li><strong>Korean:</strong> <a className="tap" href="tel:+19175829560">917-582-9560</a> (Inae)</li>
+              <li><strong>English &amp; Spanish:</strong> <a className="tap" href="tel:+19298108648">929-810-8648</a> (Cesia)</li>
+              <li><strong>Follow us:</strong> <a className="tap" href="https://www.instagram.com/tempocommunity_academy1/">Instagram</a> and <a className="tap" href="https://www.tiktok.com/@tempo.community.a">TikTok</a></li>
+              <li><strong>Address:</strong> 214-22 42nd Ave, Bayside, NY 11361 (<a className="tap" href="https://www.google.com/maps/search/?api=1&query=214-22+42nd+Ave+Bayside+NY+11361">get directions</a>)</li>
             </ul>
             <h3>Hours</h3>
             <p>Mon to Fri: 10:00 AM to 6:00 PM<br />Saturday: 12:00 PM to 6:00 PM<br />By appointment only.</p>
-            <iframe
-              className="map-embed"
-              loading="lazy"
-              title="Map showing TEMPO Community Academy at 214-22 42nd Ave, Bayside, NY"
-              src="https://www.google.com/maps?q=214-22+42nd+Ave,+Bayside,+NY+11361&output=embed"
-              referrerPolicy="no-referrer-when-downgrade"
-            />
+            <div className={`map-wrap${mapFocused ? " is-focused" : ""}`}>
+              <iframe
+                className="map-embed"
+                loading="lazy"
+                title="Map showing TEMPO Community Academy at 214-22 42nd Ave, Bayside, NY"
+                src="https://www.google.com/maps?q=214-22+42nd+Ave,+Bayside,+NY+11361&output=embed"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+            </div>
           </div>
           <div>
             <h2>Send a message</h2>
             {!FORM_ACTION && (
               <p className="notice">
-                The contact form isn&apos;t connected yet. Please email us at <a href="mailto:contacttempoacademy@gmail.com">contacttempoacademy@gmail.com</a>, or call one of the numbers on this page, in the meantime.
+                The contact form isn&apos;t connected yet. Please email us at <a className="tap" href="mailto:contacttempoacademy@gmail.com">contacttempoacademy@gmail.com</a>, or call one of the numbers on this page, in the meantime.
               </p>
             )}
             <form className="form-grid" action={FORM_ACTION} method="POST" noValidate onSubmit={handleSubmit}>

@@ -1,7 +1,10 @@
 import { Link } from "react-router-dom";
 import Layout from "@/components/Layout";
+import ClosureBanner from "@/components/ClosureBanner";
+import BrandBand from "@/components/BrandBand";
 import { useSeo } from "@/lib/useSeo";
 import routeMeta from "@/lib/route-meta.json";
+import { photo, SIZES } from "@/lib/img";
 
 const PROGRAMS = [
   { img: "program-art.webp", w: 1200, h: 900, title: "Art & Design", desc: "Drawing, painting, sculpture, and crafting, from beginner 1:1 instruction to advanced group projects.", href: "/courses#art", alt: "A student painting a bright red and yellow flower still life on canvas" },
@@ -16,10 +19,12 @@ export default function Home() {
   useSeo({ path: "/", ...routeMeta["/"] });
 
   return (
-    <Layout>
+    <Layout hero>
       <section className="hero">
-        <div className="wrap hero-grid">
-          <div className="hero-copy">
+        {/* The schedule announcement: first thing in the hero, directly under the transparent header. */}
+        <ClosureBanner />
+        <div className="hero-inner">
+          <div className="wrap">
             <p className="hero-kicker">Bayside, Queens</p>
             <h1>Where we celebrate everyone&apos;s unique rhythm.</h1>
             <p className="lede">Personalized classes in art, cooking and baking, dance, beauty, barista skills, and computer science. Small groups and 1:1 sessions, taught with patience in a space that feels like community.</p>
@@ -29,12 +34,12 @@ export default function Home() {
             </div>
             <p className="hero-note">By appointment only. Classes offered in English, Korean, and Spanish.</p>
           </div>
-          <div className="hero-art">
-            {/* Largest above-the-fold image: eager, high priority, preloaded in index.html.
-                Lowercase fetchpriority because React 18 doesn't know the camelCase prop. */}
-            <img src="/assets/hero-community.webp" width={1200} height={900} {...{ fetchpriority: "high" }} alt="TEMPO students, families, and staff in green TEMPO shirts posing together for a big group photo at a trampoline park outing" />
-          </div>
         </div>
+        {/* Full-bleed photo behind a forest overlay (see --overlay-hero in tokens.css). It comes last in the
+            source so screen readers meet the announcement and the heading first. Largest above-the-fold image:
+            eager, high priority, preloaded in index.html. Lowercase fetchpriority because React 18 doesn't
+            know the camelCase prop. */}
+        <img className="hero-photo" {...photo("hero-community.webp", 1200, [480, 800], SIZES.hero)} width={1200} height={900} {...{ fetchpriority: "high" }} alt="TEMPO students, families, and staff in green TEMPO shirts posing together for a big group photo at a trampoline park outing" />
       </section>
 
       <section className="section">
@@ -82,7 +87,7 @@ export default function Home() {
           <div className="grid-3">
             {PROGRAMS.map((c) => (
               <article className="card" key={c.title}>
-                <img src={`/assets/${c.img}`} width={c.w} height={c.h} loading="lazy" alt={c.alt} />
+                <img {...photo(c.img, c.w, [480, 800], SIZES.cards3)} width={c.w} height={c.h} loading="lazy" alt={c.alt} />
                 <div className="card-body">
                   <h3>{c.title}</h3>
                   <p>{c.desc}</p>
@@ -94,7 +99,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section section-alt" aria-labelledby="faq-h">
+      <section className="section section-green" aria-labelledby="faq-h">
         <div className="wrap">
           <div className="section-head">
             <h2 id="faq-h">Common questions</h2>
@@ -117,17 +122,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section">
-        <div className="wrap">
-          <div className="cta-band">
-            <div>
-              <h2>Ready to find your rhythm?</h2>
-              <p>By appointment only. We reply within one business day.</p>
-            </div>
-            <Link className="btn btn-light" to="/contact">Get in touch</Link>
-          </div>
-        </div>
-      </section>
+      <BrandBand title="Ready to find your rhythm?" text="By appointment only. We reply within one business day." to="/contact" cta="Get in touch" />
     </Layout>
   );
 }

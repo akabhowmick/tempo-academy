@@ -1,5 +1,7 @@
 import { Link, useParams } from "react-router-dom";
 import Layout from "@/components/Layout";
+import PageIntro from "@/components/PageIntro";
+import BrandBand from "@/components/BrandBand";
 import { useSeo } from "@/lib/useSeo";
 import routeMeta from "@/lib/route-meta.json";
 import { TEAM, initials } from "@/lib/team";
@@ -18,12 +20,9 @@ export default function TeamMember() {
 
   return (
     <Layout>
-      <div className="page-hero">
-        <div className="wrap">
-          <h1>{person.name}</h1>
-          <p>{[person.credentials, person.role].filter(Boolean).join(" · ")}</p>
-        </div>
-      </div>
+      <PageIntro title={person.name}>
+        {[person.credentials, person.role].filter(Boolean).join(" · ")}
+      </PageIntro>
 
       <section className="section">
         <div className="wrap bio-grid">
@@ -39,17 +38,7 @@ export default function TeamMember() {
         </div>
       </section>
 
-      <section className="section">
-        <div className="wrap">
-          <div className="cta-band">
-            <div>
-              <h2>Come meet us</h2>
-              <p>Visits are by appointment. We would love to show you around.</p>
-            </div>
-            <Link className="btn btn-light" to="/contact">Book a visit</Link>
-          </div>
-        </div>
-      </section>
+      <BrandBand title="Come meet us" text="Visits are by appointment. We would love to show you around." to="/contact" cta="Book a visit" />
     </Layout>
   );
 }
