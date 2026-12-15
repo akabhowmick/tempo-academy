@@ -1,13 +1,9 @@
 import Layout from "@/components/Layout";
 import PageIntro from "@/components/PageIntro";
-import { useSeo } from "@/lib/useSeo";
-import routeMeta from "@/lib/route-meta.json";
 
 // Adapted from TEMPO ABA's SMS and Text Messaging Policy (per the owners),
 // with the clinical and insurance wording swapped for class and family use.
 export default function TextMessaging() {
-  useSeo({ path: "/text-messaging", ...routeMeta["/text-messaging"] });
-
   return (
     <Layout>
       <PageIntro title="Text messaging policy">

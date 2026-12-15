@@ -1,11 +1,7 @@
 import Layout from "@/components/Layout";
 import PageIntro from "@/components/PageIntro";
-import { useSeo } from "@/lib/useSeo";
-import routeMeta from "@/lib/route-meta.json";
 
 export default function Accessibility() {
-  useSeo({ path: "/accessibility", ...routeMeta["/accessibility"] });
-
   return (
     <Layout>
       <PageIntro title="Accessibility statement">

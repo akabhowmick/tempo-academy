@@ -82,7 +82,7 @@ While a font loads (`font-display: swap`) the page shows a **metric-matched fall
 Times New Roman, regular and italic), declared in `index.css` with `size-adjust`, `ascent-override`, `descent-override` and `line-gap-override`
 measured from the font files, so the swap moves nothing. The two files every page
 needs first (Pretendard's Latin subset and Cormorant regular) are `<link rel="preload">`ed into each prerendered page by
-`scripts/prerender.mjs`, which finds their hashed names in the built CSS and fails the build if it cannot.
+`scripts/ssg-head.ts`, which finds their hashed names in the built CSS and fails the build if it cannot.
 
 Heading scale (desktop, scaling down on mobile with `clamp()`):
 
@@ -203,7 +203,7 @@ overlay check samples the photo itself.
 
 ## Checks
 
-Two commands, both fast and needing no browser: `npm run build` (type-check, build, prerender) and `npm run check:contrast` (token pairs, footer, hero overlay and the guard rails above). Before a launch, look at the site on a real phone with the text size turned up one notch, and run Lighthouse and axe by hand on the pages that changed.
+Two commands, both fast and needing no browser: `npm run build` (type-check, build, prerender every route, write the CSP) and `npm run check:contrast` (token pairs, footer, hero overlay and the guard rails above). Before a launch, look at the site on a real phone with the text size turned up one notch, and run Lighthouse and axe by hand on the pages that changed.
 
 ## Keeping the sites in sync
 

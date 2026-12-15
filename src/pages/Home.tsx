@@ -2,8 +2,6 @@ import { Link } from "react-router-dom";
 import Layout from "@/components/Layout";
 import ClosureBanner from "@/components/ClosureBanner";
 import BrandBand from "@/components/BrandBand";
-import { useSeo } from "@/lib/useSeo";
-import routeMeta from "@/lib/route-meta.json";
 import { photo, SIZES } from "@/lib/img";
 
 const PROGRAMS = [
@@ -16,8 +14,6 @@ const PROGRAMS = [
 ];
 
 export default function Home() {
-  useSeo({ path: "/", ...routeMeta["/"] });
-
   return (
     <Layout hero>
       <section className="hero">

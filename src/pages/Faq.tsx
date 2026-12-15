@@ -3,8 +3,6 @@ import { Link } from "react-router-dom";
 import Layout from "@/components/Layout";
 import PageIntro from "@/components/PageIntro";
 import BrandBand from "@/components/BrandBand";
-import { useSeo } from "@/lib/useSeo";
-import routeMeta from "@/lib/route-meta.json";
 
 // Content from the owners' "TCA Frequently Asked Questions" doc, plus the
 // "Visiting and contact" group, which carries the site-specific details
@@ -275,8 +273,6 @@ const SECTIONS: { id: string; title: string; items: { q: string; a: ReactNode }[
 ];
 
 export default function Faq() {
-  useSeo({ path: "/faq", ...routeMeta["/faq"] });
-
   return (
     <Layout>
       <PageIntro title="Frequently asked questions">

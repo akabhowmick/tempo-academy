@@ -2,20 +2,13 @@ import { Link, useParams } from "react-router-dom";
 import Layout from "@/components/Layout";
 import PageIntro from "@/components/PageIntro";
 import BrandBand from "@/components/BrandBand";
-import { useSeo } from "@/lib/useSeo";
-import routeMeta from "@/lib/route-meta.json";
 import { TEAM, initials } from "@/lib/team";
 import NotFound from "@/pages/NotFound";
-
-const META = routeMeta as Record<string, { title: string; description: string }>;
 
 export default function TeamMember() {
   const { slug } = useParams();
   const person = TEAM.find((p) => p.slug === slug && p.bio);
   const path = `/about/${slug}`;
-  // Hooks can't be conditional, so fall back to the 404 meta for unknown slugs.
-  useSeo({ path: person ? path : "/404", ...(META[path] ?? META["/404"]) });
-
   if (!person?.bio) return <NotFound />;
 
   return (

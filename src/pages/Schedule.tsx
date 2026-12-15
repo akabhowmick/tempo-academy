@@ -4,13 +4,11 @@ import Layout from "@/components/Layout";
 import PageIntro from "@/components/PageIntro";
 import NewTabLink from "@/components/NewTabLink";
 import BrandBand from "@/components/BrandBand";
-import { useSeo } from "@/lib/useSeo";
-import routeMeta from "@/lib/route-meta.json";
 import { MegaphoneArt, ClosedSignArt } from "@/components/NoticeArt";
-import { WEEKLY, EVENTS, CLOSURES, current, type Notice } from "@/lib/schedule";
+import { WEEKLY, EVENTS, CLOSURES, current, useToday, type Notice } from "@/lib/schedule";
 
 function NoticeList({ items, empty }: { items: Notice[]; empty: ReactNode }) {
-  const shown = current(items);
+  const shown = current(items, useToday());
   if (shown.length === 0) return <p className="notice-empty">{empty}</p>;
   return (
     <ul className="notice-list">
@@ -35,8 +33,6 @@ function NoticeList({ items, empty }: { items: Notice[]; empty: ReactNode }) {
 }
 
 export default function Schedule() {
-  useSeo({ path: "/schedule", ...routeMeta["/schedule"] });
-
   return (
     <Layout>
       <PageIntro title="Schedule">

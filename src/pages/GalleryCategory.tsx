@@ -2,21 +2,14 @@ import { Link, useParams } from "react-router-dom";
 import Layout from "@/components/Layout";
 import PageIntro from "@/components/PageIntro";
 import BrandBand from "@/components/BrandBand";
-import { useSeo } from "@/lib/useSeo";
-import routeMeta from "@/lib/route-meta.json";
 import { GALLERY } from "@/lib/gallery";
 import NotFound from "@/pages/NotFound";
 import { photo, SIZES } from "@/lib/img";
-
-const META = routeMeta as Record<string, { title: string; description: string }>;
 
 export default function GalleryCategory() {
   const { slug } = useParams();
   const category = GALLERY.find((c) => c.slug === slug);
   const path = `/gallery/${slug}`;
-  // Hooks can't be conditional, so fall back to the 404 meta for unknown slugs.
-  useSeo({ path: category ? path : "/404", ...(META[path] ?? META["/404"]) });
-
   if (!category) return <NotFound />;
 
   return (

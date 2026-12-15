@@ -1,7 +1,9 @@
 # Tempo Community Academy - React + TypeScript (Vite)
 
-Vite + React 18 + TypeScript, react-router-dom for routing. Plain CSS, no
-Tailwind. This is a client-rendered SPA, not Next.js, no server component.
+Vite + React 18 + TypeScript, react-router-dom for routing, and
+[vite-react-ssg](https://github.com/Daydreamer-riri/vite-react-ssg) for static site
+generation. Plain CSS, no Tailwind. Every page is rendered to HTML at build time
+and hydrated in the browser. There is no server component.
 
 ## Run it
 ```
@@ -14,14 +16,16 @@ Then open http://localhost:5173
 ```
 npm run build
 ```
-Runs `tsc -b && vite build`, then a `postbuild` step
-(`scripts/prerender.mjs`) writes a static HTML shell per route into `dist/`
-(see "Prerendering" below). Deploys to **Netlify**: `netlify.toml` sets the
-build command, the SPA fallback redirect so refreshing `/courses` etc.
-doesn't 404, and the security headers (CSP, HSTS, and friends). It would also
-work on any static host that serves `<dir>/index.html` for a request to
-`/<dir>` (Vercel, GitHub Pages, S3, nginx) with an equivalent SPA-fallback
-and header config swapped in.
+Runs `tsc -b && vite-react-ssg build`, which renders every route to
+`dist/<route>/index.html` (see "Static site generation" below), then a
+`postbuild` step (`scripts/csp-hashes.mjs`) writes `dist/_headers` with the
+Content-Security-Policy. The build takes a few seconds and needs no browser.
+Deploys to **Netlify**: `netlify.toml` sets the build command, the 404 rule
+(unknown URLs get the prerendered `404.html` with a true 404 status) and the
+security headers (HSTS and friends); the CSP comes from `dist/_headers`. It
+would also work on any static host that serves `<dir>/index.html` for a
+request to `/<dir>` (Vercel, GitHub Pages, S3, nginx) with an equivalent
+404 page and header config swapped in.
 
 ### Environment variables
 Copy `.env.example` to `.env.local` for local dev (gitignored), or set in
@@ -47,19 +51,24 @@ netlify.app address come back there), turn off FormSubmit's captcha page (`_capt
 (`_template`), and set the email subject (`_subject`).
 
 ### Content Security Policy
-`netlify.toml` ships a `script-src` with no `'unsafe-inline'`, pinning the
-one static inline script (the homepage's LocalBusiness JSON-LD in
-`index.html`) by sha256 hash instead. If you edit that script block, the
-build will still succeed but the page will fail the browser's CSP check at
-runtime (open devtools console to see it) until the hash in `netlify.toml`
-is updated. Regenerate it with:
-```
-node -e "const fs=require('fs'),c=require('crypto');const h=fs.readFileSync('dist/index.html','utf8').match(/<script type=\"application\/ld\+json\">([\s\S]*?)<\/script>/)[1];console.log('sha256-'+c.createHash('sha256').update(h,'utf8').digest('base64'))"
-```
-(run after `npm run build`, so it hashes what Vite actually emits).
+`script-src` has no `'unsafe-inline'`. vite-react-ssg writes two small inline
+`<script>` blocks into every page (the router's hydration data, which differs
+per route, and a build hash, which changes every build), so their sha256 hashes
+cannot be written down by hand. `scripts/csp-hashes.mjs` runs after every
+build, hashes the exact text of each inline script on every page, and writes
+`dist/_headers` with the whole policy (`script-src 'self'`, the hashes and
+`https://plausible.io`; the other directives are listed in the script, with
+the reason for each). It then re-reads what it wrote and **fails the build** if a
+page has an inline script that is not one of the two known ones, an inline
+event handler, or a `javascript:` URL, so a script added by accident can never
+slip into the policy. The homepage's JSON-LD block in `index.html` is a data
+block (`type="application/ld+json"`), which CSP does not govern, so it needs no
+hash. **To change the policy, edit `POLICY_PARTS` in `scripts/csp-hashes.mjs`**,
+not `netlify.toml`, which no longer carries a CSP.
 
 ## Structure
-- `src/App.tsx` route table
+- `src/routes.tsx` route table (one entry per page; the two dynamic routes list their URLs); `src/App.tsx` is the root layout
+  they all render inside (scroll reset, SEO tags, error boundary)
 - `src/pages/` one file per route: Home, Courses, Schedule, Pricing, About,
   TeamMember, Gallery, GalleryCategory, Faq, Contact, Thanks, Privacy, Terms,
   Nondiscrimination, TextMessaging, Accessibility, NotFound
@@ -67,50 +76,56 @@ node -e "const fs=require('fs'),c=require('crypto');const h=fs.readFileSync('dis
   (weekly classes, events, closures), `gallery.ts` (photo categories)
 - `src/components/Header.tsx` mobile nav toggle (React state), `Footer.tsx`,
   `CallBar.tsx`, `Layout.tsx` wraps every page, `ErrorBoundary.tsx` top-level
-  crash guard (wraps `<App />` in `src/main.tsx`)
+  crash guard (wraps the routed page in `src/App.tsx`)
 - `src/lib/route-meta.json` single source of truth for each route's title,
-  description, and noindex flag — read by both `useSeo` (client) and
-  `scripts/prerender.mjs` (build time), so the two can't drift apart
-- `src/lib/useSeo.ts` sets document title, meta description, OG/twitter
-  tags, and canonical URL per route on mount
-- `scripts/prerender.mjs` postbuild step, see "Prerendering" below
+  description, and noindex flag
+- `src/components/RouteSeo.tsx` turns that file into the title, description,
+  OG/twitter, canonical and robots tags for the current URL (vite-react-ssg's
+  `<Head>`), in every prerendered file and on client-side navigation
+- `scripts/ssg-head.ts` build-time helpers: font and image preloads, checks that
+  fail the build if a page is not fully rendered; `scripts/csp-hashes.mjs`
+  postbuild step, see "Content Security Policy" above
 - `src/index.css` all styling, brand tokens in `:root`
 - `public/assets/` icons, OG image, optimized WebP photos (generated, see
   "Images" below)
 - `public/robots.txt`, `sitemap.xml`, `site.webmanifest`
-- `netlify.toml` build command, SPA redirect, and security headers
+- `netlify.toml` build command, 404 rule, and security headers
 
-## Prerendering
-This is a client-side SPA: without help, only `index.html`'s static tags
-exist in the raw HTML, and `useSeo` updates `<title>` and meta tags after JS
-runs. That's fine for browsers and for Google (it renders JS), but some
-link-preview bots (Slack, iMessage) only read the raw HTML and would show
-the generic homepage tags on every page.
+## Static site generation
+`npm run build` renders every route in `src/routes.tsx` with `react-dom/server`
+in Node (no browser) and writes it to `dist/<route>/index.html`: the full page
+(header, content, footer) plus its title, description, OG/twitter, canonical
+and robots tags from `src/lib/route-meta.json`. Visitors with JavaScript off and
+crawlers or link previews that do not run it see the real page; in a browser,
+React then hydrates the same markup. That includes each team bio page
+(`/about/<slug>`) and noindex pages like `/thanks`. Only indexable routes are
+listed in `public/sitemap.xml`.
 
-`scripts/prerender.mjs` runs after `vite build` and writes one static shell
-per route in `src/lib/route-meta.json` as `dist/<route>/index.html`, with that
-route's title/description/OG/twitter/canonical tags baked in. That includes
-each team bio page (`/about/<slug>`) and noindex pages like `/thanks`, which
-also get `<meta name="robots" content="noindex">`. Only indexable routes are
-listed in `public/sitemap.xml`. Every shell loads the same JS bundle, so the
-app behaves identically for browsers; this only changes what a bot sees
-before JS runs.
+The build fails, instead of shipping a bad page, if any page lacks a `<main>`,
+exactly one `<h1>`, a header or footer, or has a duplicate title, description or
+canonical tag, or if a sitemap URL or a route in `route-meta.json` has no file.
+
+**Writing components that prerender.** Pages render once on the server, so
+anything that touches `window`, `document` or `localStorage` must run in an
+effect or event handler, never while rendering. Anything that depends on the
+current time must also render the same thing on the server and on the first client
+render, then update after mount: see `useToday()` in `src/lib/schedule.ts`
+(notices and the footer year start from the build day, then switch to the
+visitor's day). Use `useIsomorphicLayoutEffect` instead of `useLayoutEffect`.
+The prerendered notices are as of the build day, so redeploying daily (a Netlify
+build hook on a schedule) keeps the no-JavaScript version current.
 
 ### Real 404s
-`netlify.toml`'s catch-all (`/*` → `/index.html`) uses status 404. Real files
-win over redirects on Netlify, so it only matches unknown paths, which get a
-true 404 status while the app renders its NotFound page. The `/404` entry in
-`route-meta.json` is that page's metadata, not a route, so it isn't
-prerendered. **Any new route must be added to `route-meta.json`** (and to the
-sitemap if indexable), or it will be served as a 404 in production.
+`netlify.toml`'s catch-all (`/*` → `/404.html`) uses status 404. Real files
+win over redirects on Netlify, so it only matches unknown paths, which get the
+prerendered NotFound page (`dist/404.html`, noindex) with a true 404 status.
+The `/404` entry in `route-meta.json` is that page's metadata, not a route.
+**Any new route must be added to `src/routes.tsx`, `route-meta.json` and, if
+indexable, `public/sitemap.xml`**: the build fails if one is missing.
 
-Note: `npm run preview` (Vite's own static server) only resolves these
-per-route files for a path with a trailing slash (`/courses/`) or the exact
-file (`/courses/index.html`) — it falls back to the root SPA shell for
-`/courses` with no trailing slash. Netlify's file resolution checks
-`<path>/index.html` before applying the SPA redirect regardless of a
-trailing slash, so `/courses` resolves correctly once deployed; this is a
-`vite preview` quirk, not a build issue.
+Note: `npm run preview` (Vite's own static server) does not apply Netlify's
+404 rule or `dist/_headers`, so it is for a quick look only; the CSP is only
+enforced on Netlify (or any server that applies `dist/_headers`).
 
 ## Images
 Raw client photos live in `assets-src/` (gitignored, never committed). Run

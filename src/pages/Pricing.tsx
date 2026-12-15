@@ -2,8 +2,6 @@ import { Link } from "react-router-dom";
 import Layout from "@/components/Layout";
 import PageIntro from "@/components/PageIntro";
 import BrandBand from "@/components/BrandBand";
-import { useSeo } from "@/lib/useSeo";
-import routeMeta from "@/lib/route-meta.json";
 
 const CARDS: { title: string; rows: [string, string][] }[] = [
   { title: "Computer Science", rows: [["Beginner small group, 60 min", "$80"], ["Advanced small group, 60 min", "$100"], ["1:1 private session, 60 min", "$120"], ["1:1 private session, 90 min", "$150"]] },
@@ -15,8 +13,6 @@ const CARDS: { title: string; rows: [string, string][] }[] = [
 ];
 
 export default function Pricing() {
-  useSeo({ path: "/pricing", ...routeMeta["/pricing"] });
-
   return (
     <Layout>
       <PageIntro title="Pricing">

@@ -1,4 +1,5 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useIsomorphicLayoutEffect } from "@/lib/useIsomorphicLayoutEffect";
 import { NavLink, Link } from "react-router-dom";
 
 const LINKS = [
@@ -30,7 +31,7 @@ export default function Header({ overHero = false }: { overHero?: boolean }) {
 
   // Publish the header's real height as --header-height. The hero, the scroll padding and the mobile menu all read it,
   // so a wrapped wordmark or a larger font can never let the header cover the content below it.
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const el = headerRef.current;
     if (!el) return;
     const root = document.documentElement;
