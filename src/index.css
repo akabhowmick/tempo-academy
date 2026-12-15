@@ -40,7 +40,7 @@ a:hover{color:var(--color-link-hover)}
 .skip:focus{left:8px}
 :focus-visible{outline:2px solid var(--color-focus);outline-offset:2px}
 /* Dark zones (forest, or the transparent header over the hero photo): an ivory ring, since deep-sage would vanish. */
-.hero :focus-visible,.brand-band :focus-visible,.site-footer :focus-visible,.site-header--hero:not(.is-open) :focus-visible{outline-color:var(--color-focus-on-dark)}
+.hero :focus-visible,.brand-band :focus-visible,.site-footer :focus-visible,.site-header--clear:not(.is-open) :focus-visible{outline-color:var(--color-focus-on-dark)}
 
 /* ---- Header: solid on inner pages, transparent over the hero photo on the home page ---- */
 .site-header{container:site-header/inline-size;position:sticky;top:0;background:var(--color-surface);background:var(--color-header-bg);backdrop-filter:blur(8px);border-bottom:1px solid var(--color-hairline);z-index:50}
@@ -67,15 +67,17 @@ a:hover{color:var(--color-link-hover)}
 .nav-toggle:hover{background:var(--color-primary);color:var(--color-on-primary)}
 .site-header.is-open{background:var(--color-warm-ivory)}
 /* Over the hero photo (home page, menu closed): transparent, white links, outlined contact button. */
-.site-header--hero{position:absolute;left:0;right:0;top:0;background:transparent;backdrop-filter:none;border-bottom-color:transparent}
-.site-header--hero.is-open{background:var(--color-warm-ivory);border-bottom-color:var(--color-hairline)}
-.site-header--hero:not(.is-open) .brand,.site-header--hero:not(.is-open) .site-nav a,.site-header--hero:not(.is-open) .nav-toggle{color:var(--color-on-dark)}
-.site-header--hero:not(.is-open) .site-nav a:hover{color:var(--color-on-dark);text-decoration:underline;text-underline-offset:.3em}
-.site-header--hero:not(.is-open) .site-nav a[aria-current="page"]{box-shadow:inset 0 -1px 0 var(--color-on-dark)}
-.site-header--hero:not(.is-open) .site-nav .nav-cta,.site-header--hero:not(.is-open) .nav-toggle{border-color:var(--color-on-dark)}
-.site-header--hero:not(.is-open) .site-nav .nav-cta:hover,.site-header--hero:not(.is-open) .nav-toggle:hover{background:var(--color-on-dark);color:var(--color-forest);text-decoration:none}
+.site-header--hero{position:fixed;left:0;right:0;top:0}
+/* Transparent only while the page is at the top; once scrolled it turns solid (the Header drops this class). */
+.site-header--clear{background:transparent;backdrop-filter:none;border-bottom-color:transparent}
+.site-header--clear.is-open{background:var(--color-warm-ivory);border-bottom-color:var(--color-hairline)}
+.site-header--clear:not(.is-open) .brand,.site-header--clear:not(.is-open) .site-nav a,.site-header--clear:not(.is-open) .nav-toggle{color:var(--color-on-dark)}
+.site-header--clear:not(.is-open) .site-nav a:hover{color:var(--color-on-dark);text-decoration:underline;text-underline-offset:.3em}
+.site-header--clear:not(.is-open) .site-nav a[aria-current="page"]{box-shadow:inset 0 -1px 0 var(--color-on-dark)}
+.site-header--clear:not(.is-open) .site-nav .nav-cta,.site-header--clear:not(.is-open) .nav-toggle{border-color:var(--color-on-dark)}
+.site-header--clear:not(.is-open) .site-nav .nav-cta:hover,.site-header--clear:not(.is-open) .nav-toggle:hover{background:var(--color-on-dark);color:var(--color-forest);text-decoration:none}
 /* The tree logo has black figures, so over the dark overlay it sits on a small ivory tile. */
-.site-header--hero:not(.is-open) .brand img{background:var(--color-warm-ivory);padding:3px}
+.site-header--clear:not(.is-open) .brand img{background:var(--color-warm-ivory);padding:3px}
 @container site-header (max-width:66.25rem){
   .nav-toggle{display:inline-flex;align-items:center}
   .site-nav{position:absolute;top:100%;max-height:calc(100svh - var(--header-height));overflow-y:auto;overscroll-behavior:contain;left:0;right:0;background:var(--color-warm-ivory);border-top:1px solid var(--color-hairline);box-shadow:var(--shadow-menu);flex-direction:column;align-items:stretch;padding:1rem 20px 1.6rem;gap:0;display:none}
@@ -257,7 +259,8 @@ input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:var(--colo
 /* Short viewports (landscape phones, 400% zoom): a sticky header plus a fixed bar would cover a third of the screen,
    so both scroll with the page. */
 @media(max-height:30em){
-  .site-header:not(.site-header--hero){position:relative}
+  .site-header{position:relative}
+  .site-header--hero{position:absolute}
   .call-bar{position:static}
   body{padding-bottom:0}
   html{scroll-padding:var(--space-2)}

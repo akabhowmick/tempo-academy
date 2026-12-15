@@ -15,8 +15,18 @@ const LINKS = [
 // outlined contact button. Inner pages, and any page while the mobile menu is open, get the solid header.
 export default function Header({ overHero = false }: { overHero?: boolean }) {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const headerRef = useRef<HTMLElement>(null);
+
+  // Over the hero the header is fixed and transparent at the top of the page, then turns solid once scrolled.
+  useEffect(() => {
+    if (!overHero) return;
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [overHero]);
 
   // Publish the header's real height as --header-height. The hero, the scroll padding and the mobile menu all read it,
   // so a wrapped wordmark or a larger font can never let the header cover the content below it.
@@ -69,7 +79,7 @@ export default function Header({ overHero = false }: { overHero?: boolean }) {
   return (
     <>
       <a className="skip" href="#main">Skip to content</a>
-      <header ref={headerRef} className={`site-header${overHero ? " site-header--hero" : ""}${open ? " is-open" : ""}`}>
+      <header ref={headerRef} className={`site-header${overHero ? " site-header--hero" : ""}${overHero && !scrolled ? " site-header--clear" : ""}${open ? " is-open" : ""}`}>
         <div className="wrap header-row">
           <Link className="brand" to="/" aria-label="TEMPO Community Academy home">
             <img src="/assets/logo.webp" width={48} height={48} alt="" />
